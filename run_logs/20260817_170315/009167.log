@@ -1,0 +1,8 @@
+[009167] copying session_data.txt
+[009167/lego_task] copying /home/hupba_ws/resources/all_sessions/009167/lego_task -> /home/hupba_ws/resources/sessions/009167/lego_task
+[009167] running: /opt/conda/envs/mamma/bin/python mamma_pipeline.py --sessions 009167 (CUDA_VISIBLE_DEVICES=2)
+[009167] calibration 20190709
+[009167/lego_task] no camera videos found, skipping
+[009167] session done in 0s
+
+done: 1/1 sessions ok (total 0s)

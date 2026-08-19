@@ -69,3 +69,6 @@ gui/backend/__pycache__/
 
 # Experimental, throwaway scripts (not part of the pipeline).
 experimental_scripts/
+configs/human_body_prior/
+output/
+run_logs/

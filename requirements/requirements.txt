@@ -18,6 +18,11 @@ rerun-sdk==0.23.1
 pytorch_lightning==2.0.0
 munkres
 yacs
+# Pin: albumentations -> albucore pulls in stringzilla. 4.6.2 shipped
+# without a cp311 manylinux wheel, so pip falls back to building from
+# source, which fails to compile its AVX-512 Ice Lake path on this GCC.
+# 4.6.1 has a prebuilt cp311 wheel.
+stringzilla==4.6.1
 albumentations==1.4.24
 webdataset
 line_profiler
@@ -36,8 +41,8 @@ open_clip_torch
 setuptools
 scikit-image
 imageio-ffmpeg
-git+https://github.com/facebookresearch/sam2
-git+https://github.com/facebookresearch/sam3
+# git+https://github.com/facebookresearch/sam2
+# git+https://github.com/facebookresearch/sam3
 
 # GUI backend (gui/backend/app.py). Flask comes in transitively via other
 # ML deps today, but pin it explicitly so the GUI keeps working if a

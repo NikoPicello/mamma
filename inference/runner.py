@@ -454,7 +454,15 @@ def _log_paths(
             Path(os.environ.get("MAMMA_DATA_DIR", "~/.mamma")).expanduser() / "logs"
         )
     user = global_cfg.get("username") or os.environ.get("USER") or "local"
-    base = os.path.join(jobs_log_dir, user, tag, step_name)
+    # dataset_name disambiguates concurrent runs that share a tag (e.g. a
+    # batch launcher re-using the same out-tag across many sessions/datasets,
+    # nested only by dataset_name under the step's *output* dir — see
+    # StepBuilder.step_out_dir). Without it here, two such runs racing on the
+    # same (tag, step, seq) would interleave writes into the same .out/.err
+    # file. Falls back to "_" so callers that never set dataset_name (rare —
+    # config.validate() requires it) still get a stable, singular path.
+    dataset_name = global_cfg.get("dataset_name") or "_"
+    base = os.path.join(jobs_log_dir, user, tag, dataset_name, step_name)
     return (
         os.path.join(base, f"{seq_name}.out"),
         os.path.join(base, f"{seq_name}.err"),

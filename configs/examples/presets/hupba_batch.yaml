@@ -1,0 +1,62 @@
+# hupba_batch — headless batch preset: hupba.yaml with everything visual
+# stripped for speed. ma_vis disabled, ma_2d debug frames/videos off, ma_3d
+# scene videos + detection analysis off. Only the ma_3d fit results remain.
+# Consumed by mamma_pipeline.py for per-session batch runs.
+global:
+  version: 1.0
+  description: 'Batch preset: full sequence, no visualizations.'
+  username: ''
+  out_dir: output
+  jobs_log_dir: output/logs/jobs
+  bind: []
+  conda_env: mamma
+ma_cap:
+  engine: conda 
+  enabled: true
+  dependencies: []
+  script: run_ma_cap.py
+  repo_path: capture
+  flags: []
+ma_masks:
+  engine: conda 
+  enabled: true
+  dependencies:
+  - ma_cap
+  script: run_ma_masks.py
+  repo_path: segmentation
+  flags:
+  - --sam_version sam2
+  - --lazy-frames
+  - --prune-memory
+  undistort: false
+ma_2d:
+  engine: conda
+  enabled: true
+  dependencies:
+  - ma_masks
+  script: run_ma_2d.py
+  repo_path: landmarks
+  config_path: configs/train/models_2d/config_mammanet_mask_512.yaml
+  weights: data/weights/ma_2d/mamma_mask_full_cvpr.ckpt
+  flags:
+  - --disable-visualizations
+  undistort: false
+ma_3d:
+  engine: conda 
+  enabled: true
+  dependencies:
+  - ma_2d
+  script: run_ma_3d.py
+  repo_path: optimization
+  config_file: config_files/contact_configs/config_real_gmf_small_vals_detr_exp_no_vtemplate_occlusion_vposer.yaml
+  flags: [--occlusion-aware-weights, --use-vposer, --skip_scene_videos, --skip_detection_analysis]
+ma_vis:
+  engine: conda 
+  enabled: false
+  dependencies:
+  - ma_2d
+  - ma_3d
+  script: run_ma_vis.py
+  repo_path: visualization
+  flags: []
+  undistort: false

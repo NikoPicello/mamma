@@ -1,0 +1,492 @@
+[005013] copying session_data.txt
+[005013/lego_task] copying /home/hupba_ws/resources/all_sessions/005013/lego_task -> /home/hupba_ws/resources/sessions/005013/lego_task
+[005013] running: /opt/conda/envs/mamma/bin/python mamma_pipeline.py --sessions 005013 (CUDA_VISIBLE_DEVICES=2)
+08:45:31 INFO inference.runner: order: ['ma_cap', 'ma_masks', 'ma_2d', 'ma_3d']
+08:45:31 INFO inference.runner: sequences: ['lego_task']
+08:45:31 INFO inference.runner: dispatch mode: step-major (default)
+08:45:31 INFO inference.status: status: ma_cap[lego_task] -> Running pid=376776
+08:45:31 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/capture
+08:45:31 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_cap.py --videos_dir /home/hupba_ws/resources/sessions/005013/lego_task/. --calibration /home/hupba_ws/resources/calibs_mamma/20190611.yaml --cam_names GF GB HA1 FC1 HA2 FC2 --out /home/hupba_ws/resources/mamma_work/ma_cap/batch_c00/005013 --seq_name lego_task --start 0 --end 500
+08:45:32 INFO inference.status: status: ma_cap[lego_task] -> Done
+08:45:32 INFO inference.status: status: ma_masks[lego_task] -> Running pid=376776
+08:45:32 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/segmentation
+08:45:32 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_masks.py --ma_cap_dir /home/hupba_ws/resources/mamma_work/ma_cap/batch_c00/005013 --seq_name lego_task --out /home/hupba_ws/resources/mamma_work/ma_masks/batch_c00 --dataset_name 005013 --sam_version sam2 --lazy-frames --prune-memory --yolo-checkpoint /home/hupba_ws/scripts/mamma/data/weights/yolo/yolo12x.pt --sam_checkpoint /home/hupba_ws/scripts/MKA/pretrained_models/sam2.1_hiera_large.pt --cam_names GF GB HA1 FC1 HA2 FC2
+09:05:45 INFO inference.status: status: ma_masks[lego_task] -> Done
+09:05:45 INFO inference.status: status: ma_2d[lego_task] -> Running pid=376776
+09:05:45 INFO inference.steps.ma_2d: ma_2d weights resolved from task.json: /home/hupba_ws/scripts/mamma/data/weights/ma_2d/mamma_mask_full_cvpr.ckpt
+09:05:45 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/landmarks
+09:05:45 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_2d.py --config_path configs/train/models_2d/config_mammanet_mask_512.yaml --weights /home/hupba_ws/scripts/mamma/data/weights/ma_2d/mamma_mask_full_cvpr.ckpt --out_folder /home/hupba_ws/resources/mamma_work/ma_2d/batch_c00/005013 --seq_name lego_task --img_folder /home/hupba_ws/resources/mamma_work/ma_cap/batch_c00/005013 --mask_path /home/hupba_ws/resources/mamma_work/ma_masks/batch_c00/005013 --disable-visualizations --downsampled-verts /home/hupba_ws/scripts/mamma/data/body_models/downsampled_verts/verts_512.pkl --cam_names GF GB HA1 FC1 HA2 FC2
+09:13:50 INFO inference.status: status: ma_2d[lego_task] -> Done
+09:13:50 INFO inference.status: status: ma_3d[lego_task] -> Running pid=376776
+09:13:50 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/optimization
+09:13:50 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_3d.py --config_file config_files/contact_configs/config_real_gmf_small_vals_detr_exp_no_vtemplate_occlusion_vposer.yaml --seq_name lego_task --ma_2d_dir /home/hupba_ws/resources/mamma_work/ma_2d/batch_c00/005013 --out_path /home/hupba_ws/resources/mamma_work/ma_3d/batch_c00/005013 --ma_cap_dir /home/hupba_ws/resources/mamma_work/ma_cap/batch_c00/005013 --occlusion-aware-weights --use-vposer --skip_scene_videos --skip_detection_analysis --smplx-models /home/hupba_ws/scripts/mamma/data/body_models/smplx_locked_head --downsampled-verts /home/hupba_ws/scripts/mamma/data/body_models/downsampled_verts/verts_512.pkl --cam_names GF GB HA1 FC1 HA2 FC2 --up-axis=-y
+09:27:32 INFO inference.status: status: ma_3d[lego_task] -> Done
+09:27:32 INFO inference.runner: DAG completed successfully
+09:27:32 INFO inference.runner: order: ['ma_cap', 'ma_masks', 'ma_2d', 'ma_3d']
+09:27:32 INFO inference.runner: sequences: ['lego_task']
+09:27:32 INFO inference.runner: dispatch mode: step-major (default)
+09:27:32 INFO inference.status: status: ma_cap[lego_task] -> Running pid=397015
+09:27:32 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/capture
+09:27:32 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_cap.py --videos_dir /home/hupba_ws/resources/sessions/005013/lego_task/. --calibration /home/hupba_ws/resources/calibs_mamma/20190611.yaml --cam_names GF GB HA1 FC1 HA2 FC2 --out /home/hupba_ws/resources/mamma_work/ma_cap/batch_c01/005013 --seq_name lego_task --start 450 --end 950
+09:27:33 INFO inference.status: status: ma_cap[lego_task] -> Done
+09:27:33 INFO inference.status: status: ma_masks[lego_task] -> Running pid=397015
+09:27:33 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/segmentation
+09:27:33 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_masks.py --ma_cap_dir /home/hupba_ws/resources/mamma_work/ma_cap/batch_c01/005013 --seq_name lego_task --out /home/hupba_ws/resources/mamma_work/ma_masks/batch_c01 --dataset_name 005013 --sam_version sam2 --lazy-frames --prune-memory --yolo-checkpoint /home/hupba_ws/scripts/mamma/data/weights/yolo/yolo12x.pt --sam_checkpoint /home/hupba_ws/scripts/MKA/pretrained_models/sam2.1_hiera_large.pt --cam_names GF GB HA1 FC1 HA2 FC2
+09:45:21 INFO inference.status: status: ma_masks[lego_task] -> Done
+09:45:21 INFO inference.status: status: ma_2d[lego_task] -> Running pid=397015
+09:45:21 INFO inference.steps.ma_2d: ma_2d weights resolved from task.json: /home/hupba_ws/scripts/mamma/data/weights/ma_2d/mamma_mask_full_cvpr.ckpt
+09:45:21 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/landmarks
+09:45:21 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_2d.py --config_path configs/train/models_2d/config_mammanet_mask_512.yaml --weights /home/hupba_ws/scripts/mamma/data/weights/ma_2d/mamma_mask_full_cvpr.ckpt --out_folder /home/hupba_ws/resources/mamma_work/ma_2d/batch_c01/005013 --seq_name lego_task --img_folder /home/hupba_ws/resources/mamma_work/ma_cap/batch_c01/005013 --mask_path /home/hupba_ws/resources/mamma_work/ma_masks/batch_c01/005013 --disable-visualizations --downsampled-verts /home/hupba_ws/scripts/mamma/data/body_models/downsampled_verts/verts_512.pkl --cam_names GF GB HA1 FC1 HA2 FC2
+09:53:12 INFO inference.status: status: ma_2d[lego_task] -> Done
+09:53:12 INFO inference.status: status: ma_3d[lego_task] -> Running pid=397015
+09:53:12 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/optimization
+09:53:12 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_3d.py --config_file config_files/contact_configs/config_real_gmf_small_vals_detr_exp_no_vtemplate_occlusion_vposer.yaml --seq_name lego_task --ma_2d_dir /home/hupba_ws/resources/mamma_work/ma_2d/batch_c01/005013 --out_path /home/hupba_ws/resources/mamma_work/ma_3d/batch_c01/005013 --ma_cap_dir /home/hupba_ws/resources/mamma_work/ma_cap/batch_c01/005013 --occlusion-aware-weights --use-vposer --skip_scene_videos --skip_detection_analysis --smplx-models /home/hupba_ws/scripts/mamma/data/body_models/smplx_locked_head --downsampled-verts /home/hupba_ws/scripts/mamma/data/body_models/downsampled_verts/verts_512.pkl --cam_names GF GB HA1 FC1 HA2 FC2 --up-axis=-y
+10:08:28 INFO inference.status: status: ma_3d[lego_task] -> Done
+10:08:28 INFO inference.runner: DAG completed successfully
+10:08:29 INFO inference.runner: order: ['ma_cap', 'ma_masks', 'ma_2d', 'ma_3d']
+10:08:29 INFO inference.runner: sequences: ['lego_task']
+10:08:29 INFO inference.runner: dispatch mode: step-major (default)
+10:08:29 INFO inference.status: status: ma_cap[lego_task] -> Running pid=414345
+10:08:29 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/capture
+10:08:29 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_cap.py --videos_dir /home/hupba_ws/resources/sessions/005013/lego_task/. --calibration /home/hupba_ws/resources/calibs_mamma/20190611.yaml --cam_names GF GB HA1 FC1 HA2 FC2 --out /home/hupba_ws/resources/mamma_work/ma_cap/batch_c02/005013 --seq_name lego_task --start 900 --end 1400
+10:08:30 INFO inference.status: status: ma_cap[lego_task] -> Done
+10:08:30 INFO inference.status: status: ma_masks[lego_task] -> Running pid=414345
+10:08:30 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/segmentation
+10:08:30 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_masks.py --ma_cap_dir /home/hupba_ws/resources/mamma_work/ma_cap/batch_c02/005013 --seq_name lego_task --out /home/hupba_ws/resources/mamma_work/ma_masks/batch_c02 --dataset_name 005013 --sam_version sam2 --lazy-frames --prune-memory --yolo-checkpoint /home/hupba_ws/scripts/mamma/data/weights/yolo/yolo12x.pt --sam_checkpoint /home/hupba_ws/scripts/MKA/pretrained_models/sam2.1_hiera_large.pt --cam_names GF GB HA1 FC1 HA2 FC2
+10:26:24 INFO inference.status: status: ma_masks[lego_task] -> Done
+10:26:24 INFO inference.status: status: ma_2d[lego_task] -> Running pid=414345
+10:26:24 INFO inference.steps.ma_2d: ma_2d weights resolved from task.json: /home/hupba_ws/scripts/mamma/data/weights/ma_2d/mamma_mask_full_cvpr.ckpt
+10:26:24 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/landmarks
+10:26:24 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_2d.py --config_path configs/train/models_2d/config_mammanet_mask_512.yaml --weights /home/hupba_ws/scripts/mamma/data/weights/ma_2d/mamma_mask_full_cvpr.ckpt --out_folder /home/hupba_ws/resources/mamma_work/ma_2d/batch_c02/005013 --seq_name lego_task --img_folder /home/hupba_ws/resources/mamma_work/ma_cap/batch_c02/005013 --mask_path /home/hupba_ws/resources/mamma_work/ma_masks/batch_c02/005013 --disable-visualizations --downsampled-verts /home/hupba_ws/scripts/mamma/data/body_models/downsampled_verts/verts_512.pkl --cam_names GF GB HA1 FC1 HA2 FC2
+10:34:21 INFO inference.status: status: ma_2d[lego_task] -> Done
+10:34:21 INFO inference.status: status: ma_3d[lego_task] -> Running pid=414345
+10:34:21 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/optimization
+10:34:21 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_3d.py --config_file config_files/contact_configs/config_real_gmf_small_vals_detr_exp_no_vtemplate_occlusion_vposer.yaml --seq_name lego_task --ma_2d_dir /home/hupba_ws/resources/mamma_work/ma_2d/batch_c02/005013 --out_path /home/hupba_ws/resources/mamma_work/ma_3d/batch_c02/005013 --ma_cap_dir /home/hupba_ws/resources/mamma_work/ma_cap/batch_c02/005013 --occlusion-aware-weights --use-vposer --skip_scene_videos --skip_detection_analysis --smplx-models /home/hupba_ws/scripts/mamma/data/body_models/smplx_locked_head --downsampled-verts /home/hupba_ws/scripts/mamma/data/body_models/downsampled_verts/verts_512.pkl --cam_names GF GB HA1 FC1 HA2 FC2 --up-axis=-y
+11:02:53 INFO inference.status: status: ma_3d[lego_task] -> Done
+11:02:53 INFO inference.runner: DAG completed successfully
+11:02:53 INFO inference.runner: order: ['ma_cap', 'ma_masks', 'ma_2d', 'ma_3d']
+11:02:53 INFO inference.runner: sequences: ['lego_task']
+11:02:53 INFO inference.runner: dispatch mode: step-major (default)
+11:02:53 INFO inference.status: status: ma_cap[lego_task] -> Running pid=439675
+11:02:53 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/capture
+11:02:53 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_cap.py --videos_dir /home/hupba_ws/resources/sessions/005013/lego_task/. --calibration /home/hupba_ws/resources/calibs_mamma/20190611.yaml --cam_names GF GB HA1 FC1 HA2 FC2 --out /home/hupba_ws/resources/mamma_work/ma_cap/batch_c03/005013 --seq_name lego_task --start 1350 --end 1850
+11:02:55 INFO inference.status: status: ma_cap[lego_task] -> Done
+11:02:55 INFO inference.status: status: ma_masks[lego_task] -> Running pid=439675
+11:02:55 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/segmentation
+11:02:55 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_masks.py --ma_cap_dir /home/hupba_ws/resources/mamma_work/ma_cap/batch_c03/005013 --seq_name lego_task --out /home/hupba_ws/resources/mamma_work/ma_masks/batch_c03 --dataset_name 005013 --sam_version sam2 --lazy-frames --prune-memory --yolo-checkpoint /home/hupba_ws/scripts/mamma/data/weights/yolo/yolo12x.pt --sam_checkpoint /home/hupba_ws/scripts/MKA/pretrained_models/sam2.1_hiera_large.pt --cam_names GF GB HA1 FC1 HA2 FC2
+11:21:08 INFO inference.status: status: ma_masks[lego_task] -> Done
+11:21:08 INFO inference.status: status: ma_2d[lego_task] -> Running pid=439675
+11:21:08 INFO inference.steps.ma_2d: ma_2d weights resolved from task.json: /home/hupba_ws/scripts/mamma/data/weights/ma_2d/mamma_mask_full_cvpr.ckpt
+11:21:08 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/landmarks
+11:21:08 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_2d.py --config_path configs/train/models_2d/config_mammanet_mask_512.yaml --weights /home/hupba_ws/scripts/mamma/data/weights/ma_2d/mamma_mask_full_cvpr.ckpt --out_folder /home/hupba_ws/resources/mamma_work/ma_2d/batch_c03/005013 --seq_name lego_task --img_folder /home/hupba_ws/resources/mamma_work/ma_cap/batch_c03/005013 --mask_path /home/hupba_ws/resources/mamma_work/ma_masks/batch_c03/005013 --disable-visualizations --downsampled-verts /home/hupba_ws/scripts/mamma/data/body_models/downsampled_verts/verts_512.pkl --cam_names GF GB HA1 FC1 HA2 FC2
+11:28:50 INFO inference.status: status: ma_2d[lego_task] -> Done
+11:28:50 INFO inference.status: status: ma_3d[lego_task] -> Running pid=439675
+11:28:50 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/optimization
+11:28:50 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_3d.py --config_file config_files/contact_configs/config_real_gmf_small_vals_detr_exp_no_vtemplate_occlusion_vposer.yaml --seq_name lego_task --ma_2d_dir /home/hupba_ws/resources/mamma_work/ma_2d/batch_c03/005013 --out_path /home/hupba_ws/resources/mamma_work/ma_3d/batch_c03/005013 --ma_cap_dir /home/hupba_ws/resources/mamma_work/ma_cap/batch_c03/005013 --occlusion-aware-weights --use-vposer --skip_scene_videos --skip_detection_analysis --smplx-models /home/hupba_ws/scripts/mamma/data/body_models/smplx_locked_head --downsampled-verts /home/hupba_ws/scripts/mamma/data/body_models/downsampled_verts/verts_512.pkl --cam_names GF GB HA1 FC1 HA2 FC2 --up-axis=-y
+11:43:46 INFO inference.status: status: ma_3d[lego_task] -> Done
+11:43:46 INFO inference.runner: DAG completed successfully
+11:43:46 INFO inference.runner: order: ['ma_cap', 'ma_masks', 'ma_2d', 'ma_3d']
+11:43:46 INFO inference.runner: sequences: ['lego_task']
+11:43:46 INFO inference.runner: dispatch mode: step-major (default)
+11:43:46 INFO inference.status: status: ma_cap[lego_task] -> Running pid=459574
+11:43:46 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/capture
+11:43:46 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_cap.py --videos_dir /home/hupba_ws/resources/sessions/005013/lego_task/. --calibration /home/hupba_ws/resources/calibs_mamma/20190611.yaml --cam_names GF GB HA1 FC1 HA2 FC2 --out /home/hupba_ws/resources/mamma_work/ma_cap/batch_c04/005013 --seq_name lego_task --start 1800 --end 2300
+11:43:47 INFO inference.status: status: ma_cap[lego_task] -> Done
+11:43:47 INFO inference.status: status: ma_masks[lego_task] -> Running pid=459574
+11:43:47 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/segmentation
+11:43:47 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_masks.py --ma_cap_dir /home/hupba_ws/resources/mamma_work/ma_cap/batch_c04/005013 --seq_name lego_task --out /home/hupba_ws/resources/mamma_work/ma_masks/batch_c04 --dataset_name 005013 --sam_version sam2 --lazy-frames --prune-memory --yolo-checkpoint /home/hupba_ws/scripts/mamma/data/weights/yolo/yolo12x.pt --sam_checkpoint /home/hupba_ws/scripts/MKA/pretrained_models/sam2.1_hiera_large.pt --cam_names GF GB HA1 FC1 HA2 FC2
+12:01:39 INFO inference.status: status: ma_masks[lego_task] -> Done
+12:01:39 INFO inference.status: status: ma_2d[lego_task] -> Running pid=459574
+12:01:39 INFO inference.steps.ma_2d: ma_2d weights resolved from task.json: /home/hupba_ws/scripts/mamma/data/weights/ma_2d/mamma_mask_full_cvpr.ckpt
+12:01:39 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/landmarks
+12:01:39 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_2d.py --config_path configs/train/models_2d/config_mammanet_mask_512.yaml --weights /home/hupba_ws/scripts/mamma/data/weights/ma_2d/mamma_mask_full_cvpr.ckpt --out_folder /home/hupba_ws/resources/mamma_work/ma_2d/batch_c04/005013 --seq_name lego_task --img_folder /home/hupba_ws/resources/mamma_work/ma_cap/batch_c04/005013 --mask_path /home/hupba_ws/resources/mamma_work/ma_masks/batch_c04/005013 --disable-visualizations --downsampled-verts /home/hupba_ws/scripts/mamma/data/body_models/downsampled_verts/verts_512.pkl --cam_names GF GB HA1 FC1 HA2 FC2
+12:09:30 INFO inference.status: status: ma_2d[lego_task] -> Done
+12:09:30 INFO inference.status: status: ma_3d[lego_task] -> Running pid=459574
+12:09:30 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/optimization
+12:09:30 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_3d.py --config_file config_files/contact_configs/config_real_gmf_small_vals_detr_exp_no_vtemplate_occlusion_vposer.yaml --seq_name lego_task --ma_2d_dir /home/hupba_ws/resources/mamma_work/ma_2d/batch_c04/005013 --out_path /home/hupba_ws/resources/mamma_work/ma_3d/batch_c04/005013 --ma_cap_dir /home/hupba_ws/resources/mamma_work/ma_cap/batch_c04/005013 --occlusion-aware-weights --use-vposer --skip_scene_videos --skip_detection_analysis --smplx-models /home/hupba_ws/scripts/mamma/data/body_models/smplx_locked_head --downsampled-verts /home/hupba_ws/scripts/mamma/data/body_models/downsampled_verts/verts_512.pkl --cam_names GF GB HA1 FC1 HA2 FC2 --up-axis=-y
+12:23:19 INFO inference.status: status: ma_3d[lego_task] -> Done
+12:23:19 INFO inference.runner: DAG completed successfully
+12:23:20 INFO inference.runner: order: ['ma_cap', 'ma_masks', 'ma_2d', 'ma_3d']
+12:23:20 INFO inference.runner: sequences: ['lego_task']
+12:23:20 INFO inference.runner: dispatch mode: step-major (default)
+12:23:20 INFO inference.status: status: ma_cap[lego_task] -> Running pid=480040
+12:23:20 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/capture
+12:23:20 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_cap.py --videos_dir /home/hupba_ws/resources/sessions/005013/lego_task/. --calibration /home/hupba_ws/resources/calibs_mamma/20190611.yaml --cam_names GF GB HA1 FC1 HA2 FC2 --out /home/hupba_ws/resources/mamma_work/ma_cap/batch_c05/005013 --seq_name lego_task --start 2250 --end 2750
+12:23:21 INFO inference.status: status: ma_cap[lego_task] -> Done
+12:23:21 INFO inference.status: status: ma_masks[lego_task] -> Running pid=480040
+12:23:21 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/segmentation
+12:23:21 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_masks.py --ma_cap_dir /home/hupba_ws/resources/mamma_work/ma_cap/batch_c05/005013 --seq_name lego_task --out /home/hupba_ws/resources/mamma_work/ma_masks/batch_c05 --dataset_name 005013 --sam_version sam2 --lazy-frames --prune-memory --yolo-checkpoint /home/hupba_ws/scripts/mamma/data/weights/yolo/yolo12x.pt --sam_checkpoint /home/hupba_ws/scripts/MKA/pretrained_models/sam2.1_hiera_large.pt --cam_names GF GB HA1 FC1 HA2 FC2
+12:41:21 INFO inference.status: status: ma_masks[lego_task] -> Done
+12:41:21 INFO inference.status: status: ma_2d[lego_task] -> Running pid=480040
+12:41:21 INFO inference.steps.ma_2d: ma_2d weights resolved from task.json: /home/hupba_ws/scripts/mamma/data/weights/ma_2d/mamma_mask_full_cvpr.ckpt
+12:41:21 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/landmarks
+12:41:21 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_2d.py --config_path configs/train/models_2d/config_mammanet_mask_512.yaml --weights /home/hupba_ws/scripts/mamma/data/weights/ma_2d/mamma_mask_full_cvpr.ckpt --out_folder /home/hupba_ws/resources/mamma_work/ma_2d/batch_c05/005013 --seq_name lego_task --img_folder /home/hupba_ws/resources/mamma_work/ma_cap/batch_c05/005013 --mask_path /home/hupba_ws/resources/mamma_work/ma_masks/batch_c05/005013 --disable-visualizations --downsampled-verts /home/hupba_ws/scripts/mamma/data/body_models/downsampled_verts/verts_512.pkl --cam_names GF GB HA1 FC1 HA2 FC2
+12:49:12 INFO inference.status: status: ma_2d[lego_task] -> Done
+12:49:12 INFO inference.status: status: ma_3d[lego_task] -> Running pid=480040
+12:49:12 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/optimization
+12:49:12 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_3d.py --config_file config_files/contact_configs/config_real_gmf_small_vals_detr_exp_no_vtemplate_occlusion_vposer.yaml --seq_name lego_task --ma_2d_dir /home/hupba_ws/resources/mamma_work/ma_2d/batch_c05/005013 --out_path /home/hupba_ws/resources/mamma_work/ma_3d/batch_c05/005013 --ma_cap_dir /home/hupba_ws/resources/mamma_work/ma_cap/batch_c05/005013 --occlusion-aware-weights --use-vposer --skip_scene_videos --skip_detection_analysis --smplx-models /home/hupba_ws/scripts/mamma/data/body_models/smplx_locked_head --downsampled-verts /home/hupba_ws/scripts/mamma/data/body_models/downsampled_verts/verts_512.pkl --cam_names GF GB HA1 FC1 HA2 FC2 --up-axis=-y
+12:57:54 INFO inference.status: status: ma_3d[lego_task] -> Done
+12:57:54 INFO inference.runner: DAG completed successfully
+12:57:54 INFO inference.runner: order: ['ma_cap', 'ma_masks', 'ma_2d', 'ma_3d']
+12:57:54 INFO inference.runner: sequences: ['lego_task']
+12:57:54 INFO inference.runner: dispatch mode: step-major (default)
+12:57:54 INFO inference.status: status: ma_cap[lego_task] -> Running pid=495358
+12:57:54 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/capture
+12:57:54 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_cap.py --videos_dir /home/hupba_ws/resources/sessions/005013/lego_task/. --calibration /home/hupba_ws/resources/calibs_mamma/20190611.yaml --cam_names GF GB HA1 FC1 HA2 FC2 --out /home/hupba_ws/resources/mamma_work/ma_cap/batch_c06/005013 --seq_name lego_task --start 2700 --end 3200
+12:57:56 INFO inference.status: status: ma_cap[lego_task] -> Done
+12:57:56 INFO inference.status: status: ma_masks[lego_task] -> Running pid=495358
+12:57:56 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/segmentation
+12:57:56 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_masks.py --ma_cap_dir /home/hupba_ws/resources/mamma_work/ma_cap/batch_c06/005013 --seq_name lego_task --out /home/hupba_ws/resources/mamma_work/ma_masks/batch_c06 --dataset_name 005013 --sam_version sam2 --lazy-frames --prune-memory --yolo-checkpoint /home/hupba_ws/scripts/mamma/data/weights/yolo/yolo12x.pt --sam_checkpoint /home/hupba_ws/scripts/MKA/pretrained_models/sam2.1_hiera_large.pt --cam_names GF GB HA1 FC1 HA2 FC2
+13:15:44 INFO inference.status: status: ma_masks[lego_task] -> Done
+13:15:44 INFO inference.status: status: ma_2d[lego_task] -> Running pid=495358
+13:15:44 INFO inference.steps.ma_2d: ma_2d weights resolved from task.json: /home/hupba_ws/scripts/mamma/data/weights/ma_2d/mamma_mask_full_cvpr.ckpt
+13:15:44 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/landmarks
+13:15:44 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_2d.py --config_path configs/train/models_2d/config_mammanet_mask_512.yaml --weights /home/hupba_ws/scripts/mamma/data/weights/ma_2d/mamma_mask_full_cvpr.ckpt --out_folder /home/hupba_ws/resources/mamma_work/ma_2d/batch_c06/005013 --seq_name lego_task --img_folder /home/hupba_ws/resources/mamma_work/ma_cap/batch_c06/005013 --mask_path /home/hupba_ws/resources/mamma_work/ma_masks/batch_c06/005013 --disable-visualizations --downsampled-verts /home/hupba_ws/scripts/mamma/data/body_models/downsampled_verts/verts_512.pkl --cam_names GF GB HA1 FC1 HA2 FC2
+13:23:39 INFO inference.status: status: ma_2d[lego_task] -> Done
+13:23:39 INFO inference.status: status: ma_3d[lego_task] -> Running pid=495358
+13:23:39 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/optimization
+13:23:39 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_3d.py --config_file config_files/contact_configs/config_real_gmf_small_vals_detr_exp_no_vtemplate_occlusion_vposer.yaml --seq_name lego_task --ma_2d_dir /home/hupba_ws/resources/mamma_work/ma_2d/batch_c06/005013 --out_path /home/hupba_ws/resources/mamma_work/ma_3d/batch_c06/005013 --ma_cap_dir /home/hupba_ws/resources/mamma_work/ma_cap/batch_c06/005013 --occlusion-aware-weights --use-vposer --skip_scene_videos --skip_detection_analysis --smplx-models /home/hupba_ws/scripts/mamma/data/body_models/smplx_locked_head --downsampled-verts /home/hupba_ws/scripts/mamma/data/body_models/downsampled_verts/verts_512.pkl --cam_names GF GB HA1 FC1 HA2 FC2 --up-axis=-y
+13:32:40 INFO inference.status: status: ma_3d[lego_task] -> Done
+13:32:40 INFO inference.runner: DAG completed successfully
+13:32:40 INFO inference.runner: order: ['ma_cap', 'ma_masks', 'ma_2d', 'ma_3d']
+13:32:40 INFO inference.runner: sequences: ['lego_task']
+13:32:40 INFO inference.runner: dispatch mode: step-major (default)
+13:32:40 INFO inference.status: status: ma_cap[lego_task] -> Running pid=512521
+13:32:40 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/capture
+13:32:40 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_cap.py --videos_dir /home/hupba_ws/resources/sessions/005013/lego_task/. --calibration /home/hupba_ws/resources/calibs_mamma/20190611.yaml --cam_names GF GB HA1 FC1 HA2 FC2 --out /home/hupba_ws/resources/mamma_work/ma_cap/batch_c07/005013 --seq_name lego_task --start 3150 --end 3650
+13:32:42 INFO inference.status: status: ma_cap[lego_task] -> Done
+13:32:42 INFO inference.status: status: ma_masks[lego_task] -> Running pid=512521
+13:32:42 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/segmentation
+13:32:42 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_masks.py --ma_cap_dir /home/hupba_ws/resources/mamma_work/ma_cap/batch_c07/005013 --seq_name lego_task --out /home/hupba_ws/resources/mamma_work/ma_masks/batch_c07 --dataset_name 005013 --sam_version sam2 --lazy-frames --prune-memory --yolo-checkpoint /home/hupba_ws/scripts/mamma/data/weights/yolo/yolo12x.pt --sam_checkpoint /home/hupba_ws/scripts/MKA/pretrained_models/sam2.1_hiera_large.pt --cam_names GF GB HA1 FC1 HA2 FC2
+13:50:53 INFO inference.status: status: ma_masks[lego_task] -> Done
+13:50:53 INFO inference.status: status: ma_2d[lego_task] -> Running pid=512521
+13:50:53 INFO inference.steps.ma_2d: ma_2d weights resolved from task.json: /home/hupba_ws/scripts/mamma/data/weights/ma_2d/mamma_mask_full_cvpr.ckpt
+13:50:53 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/landmarks
+13:50:53 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_2d.py --config_path configs/train/models_2d/config_mammanet_mask_512.yaml --weights /home/hupba_ws/scripts/mamma/data/weights/ma_2d/mamma_mask_full_cvpr.ckpt --out_folder /home/hupba_ws/resources/mamma_work/ma_2d/batch_c07/005013 --seq_name lego_task --img_folder /home/hupba_ws/resources/mamma_work/ma_cap/batch_c07/005013 --mask_path /home/hupba_ws/resources/mamma_work/ma_masks/batch_c07/005013 --disable-visualizations --downsampled-verts /home/hupba_ws/scripts/mamma/data/body_models/downsampled_verts/verts_512.pkl --cam_names GF GB HA1 FC1 HA2 FC2
+13:58:57 INFO inference.status: status: ma_2d[lego_task] -> Done
+13:58:57 INFO inference.status: status: ma_3d[lego_task] -> Running pid=512521
+13:58:57 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/optimization
+13:58:57 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_3d.py --config_file config_files/contact_configs/config_real_gmf_small_vals_detr_exp_no_vtemplate_occlusion_vposer.yaml --seq_name lego_task --ma_2d_dir /home/hupba_ws/resources/mamma_work/ma_2d/batch_c07/005013 --out_path /home/hupba_ws/resources/mamma_work/ma_3d/batch_c07/005013 --ma_cap_dir /home/hupba_ws/resources/mamma_work/ma_cap/batch_c07/005013 --occlusion-aware-weights --use-vposer --skip_scene_videos --skip_detection_analysis --smplx-models /home/hupba_ws/scripts/mamma/data/body_models/smplx_locked_head --downsampled-verts /home/hupba_ws/scripts/mamma/data/body_models/downsampled_verts/verts_512.pkl --cam_names GF GB HA1 FC1 HA2 FC2 --up-axis=-y
+14:10:20 INFO inference.status: status: ma_3d[lego_task] -> Done
+14:10:20 INFO inference.runner: DAG completed successfully
+14:10:20 INFO inference.runner: order: ['ma_cap', 'ma_masks', 'ma_2d', 'ma_3d']
+14:10:20 INFO inference.runner: sequences: ['lego_task']
+14:10:20 INFO inference.runner: dispatch mode: step-major (default)
+14:10:20 INFO inference.status: status: ma_cap[lego_task] -> Running pid=532401
+14:10:20 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/capture
+14:10:20 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_cap.py --videos_dir /home/hupba_ws/resources/sessions/005013/lego_task/. --calibration /home/hupba_ws/resources/calibs_mamma/20190611.yaml --cam_names GF GB HA1 FC1 HA2 FC2 --out /home/hupba_ws/resources/mamma_work/ma_cap/batch_c08/005013 --seq_name lego_task --start 3600 --end 4100
+14:10:21 INFO inference.status: status: ma_cap[lego_task] -> Done
+14:10:21 INFO inference.status: status: ma_masks[lego_task] -> Running pid=532401
+14:10:21 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/segmentation
+14:10:21 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_masks.py --ma_cap_dir /home/hupba_ws/resources/mamma_work/ma_cap/batch_c08/005013 --seq_name lego_task --out /home/hupba_ws/resources/mamma_work/ma_masks/batch_c08 --dataset_name 005013 --sam_version sam2 --lazy-frames --prune-memory --yolo-checkpoint /home/hupba_ws/scripts/mamma/data/weights/yolo/yolo12x.pt --sam_checkpoint /home/hupba_ws/scripts/MKA/pretrained_models/sam2.1_hiera_large.pt --cam_names GF GB HA1 FC1 HA2 FC2
+14:29:10 INFO inference.status: status: ma_masks[lego_task] -> Done
+14:29:10 INFO inference.status: status: ma_2d[lego_task] -> Running pid=532401
+14:29:10 INFO inference.steps.ma_2d: ma_2d weights resolved from task.json: /home/hupba_ws/scripts/mamma/data/weights/ma_2d/mamma_mask_full_cvpr.ckpt
+14:29:10 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/landmarks
+14:29:10 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_2d.py --config_path configs/train/models_2d/config_mammanet_mask_512.yaml --weights /home/hupba_ws/scripts/mamma/data/weights/ma_2d/mamma_mask_full_cvpr.ckpt --out_folder /home/hupba_ws/resources/mamma_work/ma_2d/batch_c08/005013 --seq_name lego_task --img_folder /home/hupba_ws/resources/mamma_work/ma_cap/batch_c08/005013 --mask_path /home/hupba_ws/resources/mamma_work/ma_masks/batch_c08/005013 --disable-visualizations --downsampled-verts /home/hupba_ws/scripts/mamma/data/body_models/downsampled_verts/verts_512.pkl --cam_names GF GB HA1 FC1 HA2 FC2
+14:37:19 INFO inference.status: status: ma_2d[lego_task] -> Done
+14:37:19 INFO inference.status: status: ma_3d[lego_task] -> Running pid=532401
+14:37:19 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/optimization
+14:37:19 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_3d.py --config_file config_files/contact_configs/config_real_gmf_small_vals_detr_exp_no_vtemplate_occlusion_vposer.yaml --seq_name lego_task --ma_2d_dir /home/hupba_ws/resources/mamma_work/ma_2d/batch_c08/005013 --out_path /home/hupba_ws/resources/mamma_work/ma_3d/batch_c08/005013 --ma_cap_dir /home/hupba_ws/resources/mamma_work/ma_cap/batch_c08/005013 --occlusion-aware-weights --use-vposer --skip_scene_videos --skip_detection_analysis --smplx-models /home/hupba_ws/scripts/mamma/data/body_models/smplx_locked_head --downsampled-verts /home/hupba_ws/scripts/mamma/data/body_models/downsampled_verts/verts_512.pkl --cam_names GF GB HA1 FC1 HA2 FC2 --up-axis=-y
+14:45:09 INFO inference.status: status: ma_3d[lego_task] -> Done
+14:45:09 INFO inference.runner: DAG completed successfully
+14:45:09 INFO inference.runner: order: ['ma_cap', 'ma_masks', 'ma_2d', 'ma_3d']
+14:45:09 INFO inference.runner: sequences: ['lego_task']
+14:45:09 INFO inference.runner: dispatch mode: step-major (default)
+14:45:09 INFO inference.status: status: ma_cap[lego_task] -> Running pid=550939
+14:45:09 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/capture
+14:45:09 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_cap.py --videos_dir /home/hupba_ws/resources/sessions/005013/lego_task/. --calibration /home/hupba_ws/resources/calibs_mamma/20190611.yaml --cam_names GF GB HA1 FC1 HA2 FC2 --out /home/hupba_ws/resources/mamma_work/ma_cap/batch_c09/005013 --seq_name lego_task --start 4050 --end 4550
+14:45:10 INFO inference.status: status: ma_cap[lego_task] -> Done
+14:45:10 INFO inference.status: status: ma_masks[lego_task] -> Running pid=550939
+14:45:10 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/segmentation
+14:45:10 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_masks.py --ma_cap_dir /home/hupba_ws/resources/mamma_work/ma_cap/batch_c09/005013 --seq_name lego_task --out /home/hupba_ws/resources/mamma_work/ma_masks/batch_c09 --dataset_name 005013 --sam_version sam2 --lazy-frames --prune-memory --yolo-checkpoint /home/hupba_ws/scripts/mamma/data/weights/yolo/yolo12x.pt --sam_checkpoint /home/hupba_ws/scripts/MKA/pretrained_models/sam2.1_hiera_large.pt --cam_names GF GB HA1 FC1 HA2 FC2
+15:03:18 INFO inference.status: status: ma_masks[lego_task] -> Done
+15:03:18 INFO inference.status: status: ma_2d[lego_task] -> Running pid=550939
+15:03:18 INFO inference.steps.ma_2d: ma_2d weights resolved from task.json: /home/hupba_ws/scripts/mamma/data/weights/ma_2d/mamma_mask_full_cvpr.ckpt
+15:03:18 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/landmarks
+15:03:18 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_2d.py --config_path configs/train/models_2d/config_mammanet_mask_512.yaml --weights /home/hupba_ws/scripts/mamma/data/weights/ma_2d/mamma_mask_full_cvpr.ckpt --out_folder /home/hupba_ws/resources/mamma_work/ma_2d/batch_c09/005013 --seq_name lego_task --img_folder /home/hupba_ws/resources/mamma_work/ma_cap/batch_c09/005013 --mask_path /home/hupba_ws/resources/mamma_work/ma_masks/batch_c09/005013 --disable-visualizations --downsampled-verts /home/hupba_ws/scripts/mamma/data/body_models/downsampled_verts/verts_512.pkl --cam_names GF GB HA1 FC1 HA2 FC2
+15:11:21 INFO inference.status: status: ma_2d[lego_task] -> Done
+15:11:21 INFO inference.status: status: ma_3d[lego_task] -> Running pid=550939
+15:11:21 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/optimization
+15:11:21 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_3d.py --config_file config_files/contact_configs/config_real_gmf_small_vals_detr_exp_no_vtemplate_occlusion_vposer.yaml --seq_name lego_task --ma_2d_dir /home/hupba_ws/resources/mamma_work/ma_2d/batch_c09/005013 --out_path /home/hupba_ws/resources/mamma_work/ma_3d/batch_c09/005013 --ma_cap_dir /home/hupba_ws/resources/mamma_work/ma_cap/batch_c09/005013 --occlusion-aware-weights --use-vposer --skip_scene_videos --skip_detection_analysis --smplx-models /home/hupba_ws/scripts/mamma/data/body_models/smplx_locked_head --downsampled-verts /home/hupba_ws/scripts/mamma/data/body_models/downsampled_verts/verts_512.pkl --cam_names GF GB HA1 FC1 HA2 FC2 --up-axis=-y
+15:21:52 INFO inference.status: status: ma_3d[lego_task] -> Done
+15:21:52 INFO inference.runner: DAG completed successfully
+15:21:52 INFO inference.runner: order: ['ma_cap', 'ma_masks', 'ma_2d', 'ma_3d']
+15:21:52 INFO inference.runner: sequences: ['lego_task']
+15:21:52 INFO inference.runner: dispatch mode: step-major (default)
+15:21:52 INFO inference.status: status: ma_cap[lego_task] -> Running pid=569887
+15:21:52 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/capture
+15:21:52 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_cap.py --videos_dir /home/hupba_ws/resources/sessions/005013/lego_task/. --calibration /home/hupba_ws/resources/calibs_mamma/20190611.yaml --cam_names GF GB HA1 FC1 HA2 FC2 --out /home/hupba_ws/resources/mamma_work/ma_cap/batch_c10/005013 --seq_name lego_task --start 4500 --end 5000
+15:21:53 INFO inference.status: status: ma_cap[lego_task] -> Done
+15:21:53 INFO inference.status: status: ma_masks[lego_task] -> Running pid=569887
+15:21:53 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/segmentation
+15:21:53 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_masks.py --ma_cap_dir /home/hupba_ws/resources/mamma_work/ma_cap/batch_c10/005013 --seq_name lego_task --out /home/hupba_ws/resources/mamma_work/ma_masks/batch_c10 --dataset_name 005013 --sam_version sam2 --lazy-frames --prune-memory --yolo-checkpoint /home/hupba_ws/scripts/mamma/data/weights/yolo/yolo12x.pt --sam_checkpoint /home/hupba_ws/scripts/MKA/pretrained_models/sam2.1_hiera_large.pt --cam_names GF GB HA1 FC1 HA2 FC2
+15:40:21 INFO inference.status: status: ma_masks[lego_task] -> Done
+15:40:21 INFO inference.status: status: ma_2d[lego_task] -> Running pid=569887
+15:40:21 INFO inference.steps.ma_2d: ma_2d weights resolved from task.json: /home/hupba_ws/scripts/mamma/data/weights/ma_2d/mamma_mask_full_cvpr.ckpt
+15:40:21 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/landmarks
+15:40:21 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_2d.py --config_path configs/train/models_2d/config_mammanet_mask_512.yaml --weights /home/hupba_ws/scripts/mamma/data/weights/ma_2d/mamma_mask_full_cvpr.ckpt --out_folder /home/hupba_ws/resources/mamma_work/ma_2d/batch_c10/005013 --seq_name lego_task --img_folder /home/hupba_ws/resources/mamma_work/ma_cap/batch_c10/005013 --mask_path /home/hupba_ws/resources/mamma_work/ma_masks/batch_c10/005013 --disable-visualizations --downsampled-verts /home/hupba_ws/scripts/mamma/data/body_models/downsampled_verts/verts_512.pkl --cam_names GF GB HA1 FC1 HA2 FC2
+15:48:22 INFO inference.status: status: ma_2d[lego_task] -> Done
+15:48:22 INFO inference.status: status: ma_3d[lego_task] -> Running pid=569887
+15:48:22 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/optimization
+15:48:22 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_3d.py --config_file config_files/contact_configs/config_real_gmf_small_vals_detr_exp_no_vtemplate_occlusion_vposer.yaml --seq_name lego_task --ma_2d_dir /home/hupba_ws/resources/mamma_work/ma_2d/batch_c10/005013 --out_path /home/hupba_ws/resources/mamma_work/ma_3d/batch_c10/005013 --ma_cap_dir /home/hupba_ws/resources/mamma_work/ma_cap/batch_c10/005013 --occlusion-aware-weights --use-vposer --skip_scene_videos --skip_detection_analysis --smplx-models /home/hupba_ws/scripts/mamma/data/body_models/smplx_locked_head --downsampled-verts /home/hupba_ws/scripts/mamma/data/body_models/downsampled_verts/verts_512.pkl --cam_names GF GB HA1 FC1 HA2 FC2 --up-axis=-y
+16:06:53 INFO inference.status: status: ma_3d[lego_task] -> Done
+16:06:53 INFO inference.runner: DAG completed successfully
+16:06:53 INFO inference.runner: order: ['ma_cap', 'ma_masks', 'ma_2d', 'ma_3d']
+16:06:53 INFO inference.runner: sequences: ['lego_task']
+16:06:53 INFO inference.runner: dispatch mode: step-major (default)
+16:06:53 INFO inference.status: status: ma_cap[lego_task] -> Running pid=590523
+16:06:53 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/capture
+16:06:53 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_cap.py --videos_dir /home/hupba_ws/resources/sessions/005013/lego_task/. --calibration /home/hupba_ws/resources/calibs_mamma/20190611.yaml --cam_names GF GB HA1 FC1 HA2 FC2 --out /home/hupba_ws/resources/mamma_work/ma_cap/batch_c11/005013 --seq_name lego_task --start 4950 --end 5450
+16:06:54 INFO inference.status: status: ma_cap[lego_task] -> Done
+16:06:54 INFO inference.status: status: ma_masks[lego_task] -> Running pid=590523
+16:06:54 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/segmentation
+16:06:54 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_masks.py --ma_cap_dir /home/hupba_ws/resources/mamma_work/ma_cap/batch_c11/005013 --seq_name lego_task --out /home/hupba_ws/resources/mamma_work/ma_masks/batch_c11 --dataset_name 005013 --sam_version sam2 --lazy-frames --prune-memory --yolo-checkpoint /home/hupba_ws/scripts/mamma/data/weights/yolo/yolo12x.pt --sam_checkpoint /home/hupba_ws/scripts/MKA/pretrained_models/sam2.1_hiera_large.pt --cam_names GF GB HA1 FC1 HA2 FC2
+16:25:21 INFO inference.status: status: ma_masks[lego_task] -> Done
+16:25:21 INFO inference.status: status: ma_2d[lego_task] -> Running pid=590523
+16:25:21 INFO inference.steps.ma_2d: ma_2d weights resolved from task.json: /home/hupba_ws/scripts/mamma/data/weights/ma_2d/mamma_mask_full_cvpr.ckpt
+16:25:21 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/landmarks
+16:25:21 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_2d.py --config_path configs/train/models_2d/config_mammanet_mask_512.yaml --weights /home/hupba_ws/scripts/mamma/data/weights/ma_2d/mamma_mask_full_cvpr.ckpt --out_folder /home/hupba_ws/resources/mamma_work/ma_2d/batch_c11/005013 --seq_name lego_task --img_folder /home/hupba_ws/resources/mamma_work/ma_cap/batch_c11/005013 --mask_path /home/hupba_ws/resources/mamma_work/ma_masks/batch_c11/005013 --disable-visualizations --downsampled-verts /home/hupba_ws/scripts/mamma/data/body_models/downsampled_verts/verts_512.pkl --cam_names GF GB HA1 FC1 HA2 FC2
+16:33:29 INFO inference.status: status: ma_2d[lego_task] -> Done
+16:33:29 INFO inference.status: status: ma_3d[lego_task] -> Running pid=590523
+16:33:29 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/optimization
+16:33:29 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_3d.py --config_file config_files/contact_configs/config_real_gmf_small_vals_detr_exp_no_vtemplate_occlusion_vposer.yaml --seq_name lego_task --ma_2d_dir /home/hupba_ws/resources/mamma_work/ma_2d/batch_c11/005013 --out_path /home/hupba_ws/resources/mamma_work/ma_3d/batch_c11/005013 --ma_cap_dir /home/hupba_ws/resources/mamma_work/ma_cap/batch_c11/005013 --occlusion-aware-weights --use-vposer --skip_scene_videos --skip_detection_analysis --smplx-models /home/hupba_ws/scripts/mamma/data/body_models/smplx_locked_head --downsampled-verts /home/hupba_ws/scripts/mamma/data/body_models/downsampled_verts/verts_512.pkl --cam_names GF GB HA1 FC1 HA2 FC2 --up-axis=-y
+16:41:13 INFO inference.status: status: ma_3d[lego_task] -> Done
+16:41:13 INFO inference.runner: DAG completed successfully
+16:41:13 INFO inference.runner: order: ['ma_cap', 'ma_masks', 'ma_2d', 'ma_3d']
+16:41:13 INFO inference.runner: sequences: ['lego_task']
+16:41:13 INFO inference.runner: dispatch mode: step-major (default)
+16:41:13 INFO inference.status: status: ma_cap[lego_task] -> Running pid=606461
+16:41:13 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/capture
+16:41:13 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_cap.py --videos_dir /home/hupba_ws/resources/sessions/005013/lego_task/. --calibration /home/hupba_ws/resources/calibs_mamma/20190611.yaml --cam_names GF GB HA1 FC1 HA2 FC2 --out /home/hupba_ws/resources/mamma_work/ma_cap/batch_c12/005013 --seq_name lego_task --start 5400 --end 5900
+16:41:14 INFO inference.status: status: ma_cap[lego_task] -> Done
+16:41:14 INFO inference.status: status: ma_masks[lego_task] -> Running pid=606461
+16:41:14 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/segmentation
+16:41:14 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_masks.py --ma_cap_dir /home/hupba_ws/resources/mamma_work/ma_cap/batch_c12/005013 --seq_name lego_task --out /home/hupba_ws/resources/mamma_work/ma_masks/batch_c12 --dataset_name 005013 --sam_version sam2 --lazy-frames --prune-memory --yolo-checkpoint /home/hupba_ws/scripts/mamma/data/weights/yolo/yolo12x.pt --sam_checkpoint /home/hupba_ws/scripts/MKA/pretrained_models/sam2.1_hiera_large.pt --cam_names GF GB HA1 FC1 HA2 FC2
+16:59:38 INFO inference.status: status: ma_masks[lego_task] -> Done
+16:59:38 INFO inference.status: status: ma_2d[lego_task] -> Running pid=606461
+16:59:38 INFO inference.steps.ma_2d: ma_2d weights resolved from task.json: /home/hupba_ws/scripts/mamma/data/weights/ma_2d/mamma_mask_full_cvpr.ckpt
+16:59:38 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/landmarks
+16:59:38 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_2d.py --config_path configs/train/models_2d/config_mammanet_mask_512.yaml --weights /home/hupba_ws/scripts/mamma/data/weights/ma_2d/mamma_mask_full_cvpr.ckpt --out_folder /home/hupba_ws/resources/mamma_work/ma_2d/batch_c12/005013 --seq_name lego_task --img_folder /home/hupba_ws/resources/mamma_work/ma_cap/batch_c12/005013 --mask_path /home/hupba_ws/resources/mamma_work/ma_masks/batch_c12/005013 --disable-visualizations --downsampled-verts /home/hupba_ws/scripts/mamma/data/body_models/downsampled_verts/verts_512.pkl --cam_names GF GB HA1 FC1 HA2 FC2
+17:07:51 INFO inference.status: status: ma_2d[lego_task] -> Done
+17:07:51 INFO inference.status: status: ma_3d[lego_task] -> Running pid=606461
+17:07:51 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/optimization
+17:07:51 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_3d.py --config_file config_files/contact_configs/config_real_gmf_small_vals_detr_exp_no_vtemplate_occlusion_vposer.yaml --seq_name lego_task --ma_2d_dir /home/hupba_ws/resources/mamma_work/ma_2d/batch_c12/005013 --out_path /home/hupba_ws/resources/mamma_work/ma_3d/batch_c12/005013 --ma_cap_dir /home/hupba_ws/resources/mamma_work/ma_cap/batch_c12/005013 --occlusion-aware-weights --use-vposer --skip_scene_videos --skip_detection_analysis --smplx-models /home/hupba_ws/scripts/mamma/data/body_models/smplx_locked_head --downsampled-verts /home/hupba_ws/scripts/mamma/data/body_models/downsampled_verts/verts_512.pkl --cam_names GF GB HA1 FC1 HA2 FC2 --up-axis=-y
+17:19:41 INFO inference.status: status: ma_3d[lego_task] -> Done
+17:19:41 INFO inference.runner: DAG completed successfully
+17:19:42 INFO inference.runner: order: ['ma_cap', 'ma_masks', 'ma_2d', 'ma_3d']
+17:19:42 INFO inference.runner: sequences: ['lego_task']
+17:19:42 INFO inference.runner: dispatch mode: step-major (default)
+17:19:42 INFO inference.status: status: ma_cap[lego_task] -> Running pid=624829
+17:19:42 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/capture
+17:19:42 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_cap.py --videos_dir /home/hupba_ws/resources/sessions/005013/lego_task/. --calibration /home/hupba_ws/resources/calibs_mamma/20190611.yaml --cam_names GF GB HA1 FC1 HA2 FC2 --out /home/hupba_ws/resources/mamma_work/ma_cap/batch_c13/005013 --seq_name lego_task --start 5850 --end 6350
+17:19:43 INFO inference.status: status: ma_cap[lego_task] -> Done
+17:19:43 INFO inference.status: status: ma_masks[lego_task] -> Running pid=624829
+17:19:43 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/segmentation
+17:19:43 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_masks.py --ma_cap_dir /home/hupba_ws/resources/mamma_work/ma_cap/batch_c13/005013 --seq_name lego_task --out /home/hupba_ws/resources/mamma_work/ma_masks/batch_c13 --dataset_name 005013 --sam_version sam2 --lazy-frames --prune-memory --yolo-checkpoint /home/hupba_ws/scripts/mamma/data/weights/yolo/yolo12x.pt --sam_checkpoint /home/hupba_ws/scripts/MKA/pretrained_models/sam2.1_hiera_large.pt --cam_names GF GB HA1 FC1 HA2 FC2
+17:38:05 INFO inference.status: status: ma_masks[lego_task] -> Done
+17:38:05 INFO inference.status: status: ma_2d[lego_task] -> Running pid=624829
+17:38:05 INFO inference.steps.ma_2d: ma_2d weights resolved from task.json: /home/hupba_ws/scripts/mamma/data/weights/ma_2d/mamma_mask_full_cvpr.ckpt
+17:38:05 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/landmarks
+17:38:05 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_2d.py --config_path configs/train/models_2d/config_mammanet_mask_512.yaml --weights /home/hupba_ws/scripts/mamma/data/weights/ma_2d/mamma_mask_full_cvpr.ckpt --out_folder /home/hupba_ws/resources/mamma_work/ma_2d/batch_c13/005013 --seq_name lego_task --img_folder /home/hupba_ws/resources/mamma_work/ma_cap/batch_c13/005013 --mask_path /home/hupba_ws/resources/mamma_work/ma_masks/batch_c13/005013 --disable-visualizations --downsampled-verts /home/hupba_ws/scripts/mamma/data/body_models/downsampled_verts/verts_512.pkl --cam_names GF GB HA1 FC1 HA2 FC2
+17:46:21 INFO inference.status: status: ma_2d[lego_task] -> Done
+17:46:21 INFO inference.status: status: ma_3d[lego_task] -> Running pid=624829
+17:46:21 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/optimization
+17:46:21 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_3d.py --config_file config_files/contact_configs/config_real_gmf_small_vals_detr_exp_no_vtemplate_occlusion_vposer.yaml --seq_name lego_task --ma_2d_dir /home/hupba_ws/resources/mamma_work/ma_2d/batch_c13/005013 --out_path /home/hupba_ws/resources/mamma_work/ma_3d/batch_c13/005013 --ma_cap_dir /home/hupba_ws/resources/mamma_work/ma_cap/batch_c13/005013 --occlusion-aware-weights --use-vposer --skip_scene_videos --skip_detection_analysis --smplx-models /home/hupba_ws/scripts/mamma/data/body_models/smplx_locked_head --downsampled-verts /home/hupba_ws/scripts/mamma/data/body_models/downsampled_verts/verts_512.pkl --cam_names GF GB HA1 FC1 HA2 FC2 --up-axis=-y
+17:49:31 INFO inference.status: status: ma_3d[lego_task] -> Done
+17:49:31 INFO inference.runner: DAG completed successfully
+17:49:31 INFO inference.runner: order: ['ma_cap', 'ma_masks', 'ma_2d', 'ma_3d']
+17:49:31 INFO inference.runner: sequences: ['lego_task']
+17:49:31 INFO inference.runner: dispatch mode: step-major (default)
+17:49:31 INFO inference.status: status: ma_cap[lego_task] -> Running pid=642091
+17:49:31 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/capture
+17:49:31 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_cap.py --videos_dir /home/hupba_ws/resources/sessions/005013/lego_task/. --calibration /home/hupba_ws/resources/calibs_mamma/20190611.yaml --cam_names GF GB HA1 FC1 HA2 FC2 --out /home/hupba_ws/resources/mamma_work/ma_cap/batch_c14/005013 --seq_name lego_task --start 6300 --end 6800
+17:49:32 INFO inference.status: status: ma_cap[lego_task] -> Done
+17:49:32 INFO inference.status: status: ma_masks[lego_task] -> Running pid=642091
+17:49:32 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/segmentation
+17:49:32 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_masks.py --ma_cap_dir /home/hupba_ws/resources/mamma_work/ma_cap/batch_c14/005013 --seq_name lego_task --out /home/hupba_ws/resources/mamma_work/ma_masks/batch_c14 --dataset_name 005013 --sam_version sam2 --lazy-frames --prune-memory --yolo-checkpoint /home/hupba_ws/scripts/mamma/data/weights/yolo/yolo12x.pt --sam_checkpoint /home/hupba_ws/scripts/MKA/pretrained_models/sam2.1_hiera_large.pt --cam_names GF GB HA1 FC1 HA2 FC2
+18:08:02 INFO inference.status: status: ma_masks[lego_task] -> Done
+18:08:02 INFO inference.status: status: ma_2d[lego_task] -> Running pid=642091
+18:08:02 INFO inference.steps.ma_2d: ma_2d weights resolved from task.json: /home/hupba_ws/scripts/mamma/data/weights/ma_2d/mamma_mask_full_cvpr.ckpt
+18:08:02 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/landmarks
+18:08:02 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_2d.py --config_path configs/train/models_2d/config_mammanet_mask_512.yaml --weights /home/hupba_ws/scripts/mamma/data/weights/ma_2d/mamma_mask_full_cvpr.ckpt --out_folder /home/hupba_ws/resources/mamma_work/ma_2d/batch_c14/005013 --seq_name lego_task --img_folder /home/hupba_ws/resources/mamma_work/ma_cap/batch_c14/005013 --mask_path /home/hupba_ws/resources/mamma_work/ma_masks/batch_c14/005013 --disable-visualizations --downsampled-verts /home/hupba_ws/scripts/mamma/data/body_models/downsampled_verts/verts_512.pkl --cam_names GF GB HA1 FC1 HA2 FC2
+18:16:16 INFO inference.status: status: ma_2d[lego_task] -> Done
+18:16:16 INFO inference.status: status: ma_3d[lego_task] -> Running pid=642091
+18:16:16 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/optimization
+18:16:16 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_3d.py --config_file config_files/contact_configs/config_real_gmf_small_vals_detr_exp_no_vtemplate_occlusion_vposer.yaml --seq_name lego_task --ma_2d_dir /home/hupba_ws/resources/mamma_work/ma_2d/batch_c14/005013 --out_path /home/hupba_ws/resources/mamma_work/ma_3d/batch_c14/005013 --ma_cap_dir /home/hupba_ws/resources/mamma_work/ma_cap/batch_c14/005013 --occlusion-aware-weights --use-vposer --skip_scene_videos --skip_detection_analysis --smplx-models /home/hupba_ws/scripts/mamma/data/body_models/smplx_locked_head --downsampled-verts /home/hupba_ws/scripts/mamma/data/body_models/downsampled_verts/verts_512.pkl --cam_names GF GB HA1 FC1 HA2 FC2 --up-axis=-y
+18:24:41 INFO inference.status: status: ma_3d[lego_task] -> Done
+18:24:41 INFO inference.runner: DAG completed successfully
+18:24:41 INFO inference.runner: order: ['ma_cap', 'ma_masks', 'ma_2d', 'ma_3d']
+18:24:41 INFO inference.runner: sequences: ['lego_task']
+18:24:41 INFO inference.runner: dispatch mode: step-major (default)
+18:24:41 INFO inference.status: status: ma_cap[lego_task] -> Running pid=659794
+18:24:41 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/capture
+18:24:41 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_cap.py --videos_dir /home/hupba_ws/resources/sessions/005013/lego_task/. --calibration /home/hupba_ws/resources/calibs_mamma/20190611.yaml --cam_names GF GB HA1 FC1 HA2 FC2 --out /home/hupba_ws/resources/mamma_work/ma_cap/batch_c15/005013 --seq_name lego_task --start 6750 --end 7250
+18:24:42 INFO inference.status: status: ma_cap[lego_task] -> Done
+18:24:42 INFO inference.status: status: ma_masks[lego_task] -> Running pid=659794
+18:24:42 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/segmentation
+18:24:42 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_masks.py --ma_cap_dir /home/hupba_ws/resources/mamma_work/ma_cap/batch_c15/005013 --seq_name lego_task --out /home/hupba_ws/resources/mamma_work/ma_masks/batch_c15 --dataset_name 005013 --sam_version sam2 --lazy-frames --prune-memory --yolo-checkpoint /home/hupba_ws/scripts/mamma/data/weights/yolo/yolo12x.pt --sam_checkpoint /home/hupba_ws/scripts/MKA/pretrained_models/sam2.1_hiera_large.pt --cam_names GF GB HA1 FC1 HA2 FC2
+18:43:32 INFO inference.status: status: ma_masks[lego_task] -> Done
+18:43:32 INFO inference.status: status: ma_2d[lego_task] -> Running pid=659794
+18:43:32 INFO inference.steps.ma_2d: ma_2d weights resolved from task.json: /home/hupba_ws/scripts/mamma/data/weights/ma_2d/mamma_mask_full_cvpr.ckpt
+18:43:32 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/landmarks
+18:43:32 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_2d.py --config_path configs/train/models_2d/config_mammanet_mask_512.yaml --weights /home/hupba_ws/scripts/mamma/data/weights/ma_2d/mamma_mask_full_cvpr.ckpt --out_folder /home/hupba_ws/resources/mamma_work/ma_2d/batch_c15/005013 --seq_name lego_task --img_folder /home/hupba_ws/resources/mamma_work/ma_cap/batch_c15/005013 --mask_path /home/hupba_ws/resources/mamma_work/ma_masks/batch_c15/005013 --disable-visualizations --downsampled-verts /home/hupba_ws/scripts/mamma/data/body_models/downsampled_verts/verts_512.pkl --cam_names GF GB HA1 FC1 HA2 FC2
+18:51:45 INFO inference.status: status: ma_2d[lego_task] -> Done
+18:51:45 INFO inference.status: status: ma_3d[lego_task] -> Running pid=659794
+18:51:45 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/optimization
+18:51:45 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_3d.py --config_file config_files/contact_configs/config_real_gmf_small_vals_detr_exp_no_vtemplate_occlusion_vposer.yaml --seq_name lego_task --ma_2d_dir /home/hupba_ws/resources/mamma_work/ma_2d/batch_c15/005013 --out_path /home/hupba_ws/resources/mamma_work/ma_3d/batch_c15/005013 --ma_cap_dir /home/hupba_ws/resources/mamma_work/ma_cap/batch_c15/005013 --occlusion-aware-weights --use-vposer --skip_scene_videos --skip_detection_analysis --smplx-models /home/hupba_ws/scripts/mamma/data/body_models/smplx_locked_head --downsampled-verts /home/hupba_ws/scripts/mamma/data/body_models/downsampled_verts/verts_512.pkl --cam_names GF GB HA1 FC1 HA2 FC2 --up-axis=-y
+18:55:15 INFO inference.status: status: ma_3d[lego_task] -> Done
+18:55:15 INFO inference.runner: DAG completed successfully
+18:55:15 INFO inference.runner: order: ['ma_cap', 'ma_masks', 'ma_2d', 'ma_3d']
+18:55:15 INFO inference.runner: sequences: ['lego_task']
+18:55:15 INFO inference.runner: dispatch mode: step-major (default)
+18:55:15 INFO inference.status: status: ma_cap[lego_task] -> Running pid=676771
+18:55:15 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/capture
+18:55:15 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_cap.py --videos_dir /home/hupba_ws/resources/sessions/005013/lego_task/. --calibration /home/hupba_ws/resources/calibs_mamma/20190611.yaml --cam_names GF GB HA1 FC1 HA2 FC2 --out /home/hupba_ws/resources/mamma_work/ma_cap/batch_c16/005013 --seq_name lego_task --start 7200 --end 7700
+18:55:16 INFO inference.status: status: ma_cap[lego_task] -> Done
+18:55:16 INFO inference.status: status: ma_masks[lego_task] -> Running pid=676771
+18:55:16 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/segmentation
+18:55:16 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_masks.py --ma_cap_dir /home/hupba_ws/resources/mamma_work/ma_cap/batch_c16/005013 --seq_name lego_task --out /home/hupba_ws/resources/mamma_work/ma_masks/batch_c16 --dataset_name 005013 --sam_version sam2 --lazy-frames --prune-memory --yolo-checkpoint /home/hupba_ws/scripts/mamma/data/weights/yolo/yolo12x.pt --sam_checkpoint /home/hupba_ws/scripts/MKA/pretrained_models/sam2.1_hiera_large.pt --cam_names GF GB HA1 FC1 HA2 FC2
+19:13:56 INFO inference.status: status: ma_masks[lego_task] -> Done
+19:13:56 INFO inference.status: status: ma_2d[lego_task] -> Running pid=676771
+19:13:56 INFO inference.steps.ma_2d: ma_2d weights resolved from task.json: /home/hupba_ws/scripts/mamma/data/weights/ma_2d/mamma_mask_full_cvpr.ckpt
+19:13:56 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/landmarks
+19:13:56 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_2d.py --config_path configs/train/models_2d/config_mammanet_mask_512.yaml --weights /home/hupba_ws/scripts/mamma/data/weights/ma_2d/mamma_mask_full_cvpr.ckpt --out_folder /home/hupba_ws/resources/mamma_work/ma_2d/batch_c16/005013 --seq_name lego_task --img_folder /home/hupba_ws/resources/mamma_work/ma_cap/batch_c16/005013 --mask_path /home/hupba_ws/resources/mamma_work/ma_masks/batch_c16/005013 --disable-visualizations --downsampled-verts /home/hupba_ws/scripts/mamma/data/body_models/downsampled_verts/verts_512.pkl --cam_names GF GB HA1 FC1 HA2 FC2
+19:22:17 INFO inference.status: status: ma_2d[lego_task] -> Done
+19:22:17 INFO inference.status: status: ma_3d[lego_task] -> Running pid=676771
+19:22:17 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/optimization
+19:22:17 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_3d.py --config_file config_files/contact_configs/config_real_gmf_small_vals_detr_exp_no_vtemplate_occlusion_vposer.yaml --seq_name lego_task --ma_2d_dir /home/hupba_ws/resources/mamma_work/ma_2d/batch_c16/005013 --out_path /home/hupba_ws/resources/mamma_work/ma_3d/batch_c16/005013 --ma_cap_dir /home/hupba_ws/resources/mamma_work/ma_cap/batch_c16/005013 --occlusion-aware-weights --use-vposer --skip_scene_videos --skip_detection_analysis --smplx-models /home/hupba_ws/scripts/mamma/data/body_models/smplx_locked_head --downsampled-verts /home/hupba_ws/scripts/mamma/data/body_models/downsampled_verts/verts_512.pkl --cam_names GF GB HA1 FC1 HA2 FC2 --up-axis=-y
+19:37:45 INFO inference.status: status: ma_3d[lego_task] -> Done
+19:37:45 INFO inference.runner: DAG completed successfully
+19:37:46 INFO inference.runner: order: ['ma_cap', 'ma_masks', 'ma_2d', 'ma_3d']
+19:37:46 INFO inference.runner: sequences: ['lego_task']
+19:37:46 INFO inference.runner: dispatch mode: step-major (default)
+19:37:46 INFO inference.status: status: ma_cap[lego_task] -> Running pid=694905
+19:37:46 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/capture
+19:37:46 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_cap.py --videos_dir /home/hupba_ws/resources/sessions/005013/lego_task/. --calibration /home/hupba_ws/resources/calibs_mamma/20190611.yaml --cam_names GF GB HA1 FC1 HA2 FC2 --out /home/hupba_ws/resources/mamma_work/ma_cap/batch_c17/005013 --seq_name lego_task --start 7650 --end 8150
+19:37:47 INFO inference.status: status: ma_cap[lego_task] -> Done
+19:37:47 INFO inference.status: status: ma_masks[lego_task] -> Running pid=694905
+19:37:47 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/segmentation
+19:37:47 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_masks.py --ma_cap_dir /home/hupba_ws/resources/mamma_work/ma_cap/batch_c17/005013 --seq_name lego_task --out /home/hupba_ws/resources/mamma_work/ma_masks/batch_c17 --dataset_name 005013 --sam_version sam2 --lazy-frames --prune-memory --yolo-checkpoint /home/hupba_ws/scripts/mamma/data/weights/yolo/yolo12x.pt --sam_checkpoint /home/hupba_ws/scripts/MKA/pretrained_models/sam2.1_hiera_large.pt --cam_names GF GB HA1 FC1 HA2 FC2
+19:57:01 INFO inference.status: status: ma_masks[lego_task] -> Done
+19:57:01 INFO inference.status: status: ma_2d[lego_task] -> Running pid=694905
+19:57:01 INFO inference.steps.ma_2d: ma_2d weights resolved from task.json: /home/hupba_ws/scripts/mamma/data/weights/ma_2d/mamma_mask_full_cvpr.ckpt
+19:57:01 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/landmarks
+19:57:01 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_2d.py --config_path configs/train/models_2d/config_mammanet_mask_512.yaml --weights /home/hupba_ws/scripts/mamma/data/weights/ma_2d/mamma_mask_full_cvpr.ckpt --out_folder /home/hupba_ws/resources/mamma_work/ma_2d/batch_c17/005013 --seq_name lego_task --img_folder /home/hupba_ws/resources/mamma_work/ma_cap/batch_c17/005013 --mask_path /home/hupba_ws/resources/mamma_work/ma_masks/batch_c17/005013 --disable-visualizations --downsampled-verts /home/hupba_ws/scripts/mamma/data/body_models/downsampled_verts/verts_512.pkl --cam_names GF GB HA1 FC1 HA2 FC2
+20:05:17 INFO inference.status: status: ma_2d[lego_task] -> Done
+20:05:17 INFO inference.status: status: ma_3d[lego_task] -> Running pid=694905
+20:05:17 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/optimization
+20:05:17 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_3d.py --config_file config_files/contact_configs/config_real_gmf_small_vals_detr_exp_no_vtemplate_occlusion_vposer.yaml --seq_name lego_task --ma_2d_dir /home/hupba_ws/resources/mamma_work/ma_2d/batch_c17/005013 --out_path /home/hupba_ws/resources/mamma_work/ma_3d/batch_c17/005013 --ma_cap_dir /home/hupba_ws/resources/mamma_work/ma_cap/batch_c17/005013 --occlusion-aware-weights --use-vposer --skip_scene_videos --skip_detection_analysis --smplx-models /home/hupba_ws/scripts/mamma/data/body_models/smplx_locked_head --downsampled-verts /home/hupba_ws/scripts/mamma/data/body_models/downsampled_verts/verts_512.pkl --cam_names GF GB HA1 FC1 HA2 FC2 --up-axis=-y
+20:16:46 INFO inference.status: status: ma_3d[lego_task] -> Done
+20:16:46 INFO inference.runner: DAG completed successfully
+20:16:46 INFO inference.runner: order: ['ma_cap', 'ma_masks', 'ma_2d', 'ma_3d']
+20:16:46 INFO inference.runner: sequences: ['lego_task']
+20:16:46 INFO inference.runner: dispatch mode: step-major (default)
+20:16:46 INFO inference.status: status: ma_cap[lego_task] -> Running pid=715786
+20:16:46 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/capture
+20:16:46 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_cap.py --videos_dir /home/hupba_ws/resources/sessions/005013/lego_task/. --calibration /home/hupba_ws/resources/calibs_mamma/20190611.yaml --cam_names GF GB HA1 FC1 HA2 FC2 --out /home/hupba_ws/resources/mamma_work/ma_cap/batch_c18/005013 --seq_name lego_task --start 8100 --end 8600
+20:16:47 INFO inference.status: status: ma_cap[lego_task] -> Done
+20:16:47 INFO inference.status: status: ma_masks[lego_task] -> Running pid=715786
+20:16:47 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/segmentation
+20:16:47 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_masks.py --ma_cap_dir /home/hupba_ws/resources/mamma_work/ma_cap/batch_c18/005013 --seq_name lego_task --out /home/hupba_ws/resources/mamma_work/ma_masks/batch_c18 --dataset_name 005013 --sam_version sam2 --lazy-frames --prune-memory --yolo-checkpoint /home/hupba_ws/scripts/mamma/data/weights/yolo/yolo12x.pt --sam_checkpoint /home/hupba_ws/scripts/MKA/pretrained_models/sam2.1_hiera_large.pt --cam_names GF GB HA1 FC1 HA2 FC2
+20:35:41 INFO inference.status: status: ma_masks[lego_task] -> Done
+20:35:41 INFO inference.status: status: ma_2d[lego_task] -> Running pid=715786
+20:35:41 INFO inference.steps.ma_2d: ma_2d weights resolved from task.json: /home/hupba_ws/scripts/mamma/data/weights/ma_2d/mamma_mask_full_cvpr.ckpt
+20:35:41 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/landmarks
+20:35:41 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_2d.py --config_path configs/train/models_2d/config_mammanet_mask_512.yaml --weights /home/hupba_ws/scripts/mamma/data/weights/ma_2d/mamma_mask_full_cvpr.ckpt --out_folder /home/hupba_ws/resources/mamma_work/ma_2d/batch_c18/005013 --seq_name lego_task --img_folder /home/hupba_ws/resources/mamma_work/ma_cap/batch_c18/005013 --mask_path /home/hupba_ws/resources/mamma_work/ma_masks/batch_c18/005013 --disable-visualizations --downsampled-verts /home/hupba_ws/scripts/mamma/data/body_models/downsampled_verts/verts_512.pkl --cam_names GF GB HA1 FC1 HA2 FC2
+20:44:08 INFO inference.status: status: ma_2d[lego_task] -> Done
+20:44:08 INFO inference.status: status: ma_3d[lego_task] -> Running pid=715786
+20:44:08 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/optimization
+20:44:08 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_3d.py --config_file config_files/contact_configs/config_real_gmf_small_vals_detr_exp_no_vtemplate_occlusion_vposer.yaml --seq_name lego_task --ma_2d_dir /home/hupba_ws/resources/mamma_work/ma_2d/batch_c18/005013 --out_path /home/hupba_ws/resources/mamma_work/ma_3d/batch_c18/005013 --ma_cap_dir /home/hupba_ws/resources/mamma_work/ma_cap/batch_c18/005013 --occlusion-aware-weights --use-vposer --skip_scene_videos --skip_detection_analysis --smplx-models /home/hupba_ws/scripts/mamma/data/body_models/smplx_locked_head --downsampled-verts /home/hupba_ws/scripts/mamma/data/body_models/downsampled_verts/verts_512.pkl --cam_names GF GB HA1 FC1 HA2 FC2 --up-axis=-y
+20:55:46 INFO inference.status: status: ma_3d[lego_task] -> Done
+20:55:46 INFO inference.runner: DAG completed successfully
+20:55:46 INFO inference.runner: order: ['ma_cap', 'ma_masks', 'ma_2d', 'ma_3d']
+20:55:46 INFO inference.runner: sequences: ['lego_task']
+20:55:46 INFO inference.runner: dispatch mode: step-major (default)
+20:55:46 INFO inference.status: status: ma_cap[lego_task] -> Running pid=734791
+20:55:46 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/capture
+20:55:46 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_cap.py --videos_dir /home/hupba_ws/resources/sessions/005013/lego_task/. --calibration /home/hupba_ws/resources/calibs_mamma/20190611.yaml --cam_names GF GB HA1 FC1 HA2 FC2 --out /home/hupba_ws/resources/mamma_work/ma_cap/batch_c19/005013 --seq_name lego_task --start 8550 --end 9050
+20:55:47 INFO inference.status: status: ma_cap[lego_task] -> Done
+20:55:47 INFO inference.status: status: ma_masks[lego_task] -> Running pid=734791
+20:55:47 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/segmentation
+20:55:47 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_masks.py --ma_cap_dir /home/hupba_ws/resources/mamma_work/ma_cap/batch_c19/005013 --seq_name lego_task --out /home/hupba_ws/resources/mamma_work/ma_masks/batch_c19 --dataset_name 005013 --sam_version sam2 --lazy-frames --prune-memory --yolo-checkpoint /home/hupba_ws/scripts/mamma/data/weights/yolo/yolo12x.pt --sam_checkpoint /home/hupba_ws/scripts/MKA/pretrained_models/sam2.1_hiera_large.pt --cam_names GF GB HA1 FC1 HA2 FC2
+21:14:51 INFO inference.status: status: ma_masks[lego_task] -> Done
+21:14:51 INFO inference.status: status: ma_2d[lego_task] -> Running pid=734791
+21:14:51 INFO inference.steps.ma_2d: ma_2d weights resolved from task.json: /home/hupba_ws/scripts/mamma/data/weights/ma_2d/mamma_mask_full_cvpr.ckpt
+21:14:51 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/landmarks
+21:14:51 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_2d.py --config_path configs/train/models_2d/config_mammanet_mask_512.yaml --weights /home/hupba_ws/scripts/mamma/data/weights/ma_2d/mamma_mask_full_cvpr.ckpt --out_folder /home/hupba_ws/resources/mamma_work/ma_2d/batch_c19/005013 --seq_name lego_task --img_folder /home/hupba_ws/resources/mamma_work/ma_cap/batch_c19/005013 --mask_path /home/hupba_ws/resources/mamma_work/ma_masks/batch_c19/005013 --disable-visualizations --downsampled-verts /home/hupba_ws/scripts/mamma/data/body_models/downsampled_verts/verts_512.pkl --cam_names GF GB HA1 FC1 HA2 FC2
+21:22:57 INFO inference.status: status: ma_2d[lego_task] -> Done
+21:22:57 INFO inference.status: status: ma_3d[lego_task] -> Running pid=734791
+21:22:57 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/optimization
+21:22:57 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_3d.py --config_file config_files/contact_configs/config_real_gmf_small_vals_detr_exp_no_vtemplate_occlusion_vposer.yaml --seq_name lego_task --ma_2d_dir /home/hupba_ws/resources/mamma_work/ma_2d/batch_c19/005013 --out_path /home/hupba_ws/resources/mamma_work/ma_3d/batch_c19/005013 --ma_cap_dir /home/hupba_ws/resources/mamma_work/ma_cap/batch_c19/005013 --occlusion-aware-weights --use-vposer --skip_scene_videos --skip_detection_analysis --smplx-models /home/hupba_ws/scripts/mamma/data/body_models/smplx_locked_head --downsampled-verts /home/hupba_ws/scripts/mamma/data/body_models/downsampled_verts/verts_512.pkl --cam_names GF GB HA1 FC1 HA2 FC2 --up-axis=-y
+21:36:56 INFO inference.status: status: ma_3d[lego_task] -> Done
+21:36:56 INFO inference.runner: DAG completed successfully
+21:36:56 INFO inference.runner: order: ['ma_cap', 'ma_masks', 'ma_2d', 'ma_3d']
+21:36:56 INFO inference.runner: sequences: ['lego_task']
+21:36:56 INFO inference.runner: dispatch mode: step-major (default)
+21:36:56 INFO inference.status: status: ma_cap[lego_task] -> Running pid=753114
+21:36:56 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/capture
+21:36:56 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_cap.py --videos_dir /home/hupba_ws/resources/sessions/005013/lego_task/. --calibration /home/hupba_ws/resources/calibs_mamma/20190611.yaml --cam_names GF GB HA1 FC1 HA2 FC2 --out /home/hupba_ws/resources/mamma_work/ma_cap/batch_c20/005013 --seq_name lego_task --start 9000 --end 9345
+21:36:57 INFO inference.status: status: ma_cap[lego_task] -> Done
+21:36:57 INFO inference.status: status: ma_masks[lego_task] -> Running pid=753114
+21:36:57 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/segmentation
+21:36:57 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_masks.py --ma_cap_dir /home/hupba_ws/resources/mamma_work/ma_cap/batch_c20/005013 --seq_name lego_task --out /home/hupba_ws/resources/mamma_work/ma_masks/batch_c20 --dataset_name 005013 --sam_version sam2 --lazy-frames --prune-memory --yolo-checkpoint /home/hupba_ws/scripts/mamma/data/weights/yolo/yolo12x.pt --sam_checkpoint /home/hupba_ws/scripts/MKA/pretrained_models/sam2.1_hiera_large.pt --cam_names GF GB HA1 FC1 HA2 FC2
+21:51:24 INFO inference.status: status: ma_masks[lego_task] -> Done
+21:51:24 INFO inference.status: status: ma_2d[lego_task] -> Running pid=753114
+21:51:24 INFO inference.steps.ma_2d: ma_2d weights resolved from task.json: /home/hupba_ws/scripts/mamma/data/weights/ma_2d/mamma_mask_full_cvpr.ckpt
+21:51:24 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/landmarks
+21:51:24 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_2d.py --config_path configs/train/models_2d/config_mammanet_mask_512.yaml --weights /home/hupba_ws/scripts/mamma/data/weights/ma_2d/mamma_mask_full_cvpr.ckpt --out_folder /home/hupba_ws/resources/mamma_work/ma_2d/batch_c20/005013 --seq_name lego_task --img_folder /home/hupba_ws/resources/mamma_work/ma_cap/batch_c20/005013 --mask_path /home/hupba_ws/resources/mamma_work/ma_masks/batch_c20/005013 --disable-visualizations --downsampled-verts /home/hupba_ws/scripts/mamma/data/body_models/downsampled_verts/verts_512.pkl --cam_names GF GB HA1 FC1 HA2 FC2
+21:57:19 INFO inference.status: status: ma_2d[lego_task] -> Done
+21:57:19 INFO inference.status: status: ma_3d[lego_task] -> Running pid=753114
+21:57:19 INFO inference.engines: cwd=/home/hupba_ws/scripts/mamma/optimization
+21:57:19 INFO inference.engines: cmd=conda run -n mamma --no-capture-output --live-stream python run_ma_3d.py --config_file config_files/contact_configs/config_real_gmf_small_vals_detr_exp_no_vtemplate_occlusion_vposer.yaml --seq_name lego_task --ma_2d_dir /home/hupba_ws/resources/mamma_work/ma_2d/batch_c20/005013 --out_path /home/hupba_ws/resources/mamma_work/ma_3d/batch_c20/005013 --ma_cap_dir /home/hupba_ws/resources/mamma_work/ma_cap/batch_c20/005013 --occlusion-aware-weights --use-vposer --skip_scene_videos --skip_detection_analysis --smplx-models /home/hupba_ws/scripts/mamma/data/body_models/smplx_locked_head --downsampled-verts /home/hupba_ws/scripts/mamma/data/body_models/downsampled_verts/verts_512.pkl --cam_names GF GB HA1 FC1 HA2 FC2 --up-axis=-y
+22:08:41 INFO inference.status: status: ma_3d[lego_task] -> Done
+22:08:41 INFO inference.runner: DAG completed successfully
+[005013] calibration 20190611
+[005013/lego_task] 9345 frames → 21 chunks of 500 (overlap 50)
+[005013/lego_task chunk 0/20 [0:500]] running: /opt/conda/envs/mamma/bin/python -m inference run --cfg /home/hupba_ws/resources/mamma_work/presets/005013_chunk_0_500.yaml --capture /home/hupba_ws/resources/mamma_work/captures/005013_batch_c00.json --dataset-name 005013 --out-tag batch_c00 --out-dir /home/hupba_ws/resources/mamma_work -v
+[005013/lego_task chunk 0/20 [0:500]] batch done in 42m01s
+[005013/lego_task chunk 1/20 [450:950]] running: /opt/conda/envs/mamma/bin/python -m inference run --cfg /home/hupba_ws/resources/mamma_work/presets/005013_chunk_450_950.yaml --capture /home/hupba_ws/resources/mamma_work/captures/005013_batch_c01.json --dataset-name 005013 --out-tag batch_c01 --out-dir /home/hupba_ws/resources/mamma_work -v
+[005013/lego_task chunk 1/20 [450:950]] batch done in 40m57s
+[005013/lego_task chunk 2/20 [900:1400]] running: /opt/conda/envs/mamma/bin/python -m inference run --cfg /home/hupba_ws/resources/mamma_work/presets/005013_chunk_900_1400.yaml --capture /home/hupba_ws/resources/mamma_work/captures/005013_batch_c02.json --dataset-name 005013 --out-tag batch_c02 --out-dir /home/hupba_ws/resources/mamma_work -v
+[005013/lego_task chunk 2/20 [900:1400]] batch done in 54m25s
+[005013/lego_task chunk 3/20 [1350:1850]] running: /opt/conda/envs/mamma/bin/python -m inference run --cfg /home/hupba_ws/resources/mamma_work/presets/005013_chunk_1350_1850.yaml --capture /home/hupba_ws/resources/mamma_work/captures/005013_batch_c03.json --dataset-name 005013 --out-tag batch_c03 --out-dir /home/hupba_ws/resources/mamma_work -v
+[005013/lego_task chunk 3/20 [1350:1850]] batch done in 40m52s
+[005013/lego_task chunk 4/20 [1800:2300]] running: /opt/conda/envs/mamma/bin/python -m inference run --cfg /home/hupba_ws/resources/mamma_work/presets/005013_chunk_1800_2300.yaml --capture /home/hupba_ws/resources/mamma_work/captures/005013_batch_c04.json --dataset-name 005013 --out-tag batch_c04 --out-dir /home/hupba_ws/resources/mamma_work -v
+[005013/lego_task chunk 4/20 [1800:2300]] batch done in 39m34s
+[005013/lego_task chunk 5/20 [2250:2750]] running: /opt/conda/envs/mamma/bin/python -m inference run --cfg /home/hupba_ws/resources/mamma_work/presets/005013_chunk_2250_2750.yaml --capture /home/hupba_ws/resources/mamma_work/captures/005013_batch_c05.json --dataset-name 005013 --out-tag batch_c05 --out-dir /home/hupba_ws/resources/mamma_work -v
+[005013/lego_task chunk 5/20 [2250:2750]] batch done in 34m35s
+[005013/lego_task chunk 6/20 [2700:3200]] running: /opt/conda/envs/mamma/bin/python -m inference run --cfg /home/hupba_ws/resources/mamma_work/presets/005013_chunk_2700_3200.yaml --capture /home/hupba_ws/resources/mamma_work/captures/005013_batch_c06.json --dataset-name 005013 --out-tag batch_c06 --out-dir /home/hupba_ws/resources/mamma_work -v
+[005013/lego_task chunk 6/20 [2700:3200]] batch done in 34m46s
+[005013/lego_task chunk 7/20 [3150:3650]] running: /opt/conda/envs/mamma/bin/python -m inference run --cfg /home/hupba_ws/resources/mamma_work/presets/005013_chunk_3150_3650.yaml --capture /home/hupba_ws/resources/mamma_work/captures/005013_batch_c07.json --dataset-name 005013 --out-tag batch_c07 --out-dir /home/hupba_ws/resources/mamma_work -v
+[005013/lego_task chunk 7/20 [3150:3650]] batch done in 37m40s
+[005013/lego_task chunk 8/20 [3600:4100]] running: /opt/conda/envs/mamma/bin/python -m inference run --cfg /home/hupba_ws/resources/mamma_work/presets/005013_chunk_3600_4100.yaml --capture /home/hupba_ws/resources/mamma_work/captures/005013_batch_c08.json --dataset-name 005013 --out-tag batch_c08 --out-dir /home/hupba_ws/resources/mamma_work -v
+[005013/lego_task chunk 8/20 [3600:4100]] batch done in 34m49s
+[005013/lego_task chunk 9/20 [4050:4550]] running: /opt/conda/envs/mamma/bin/python -m inference run --cfg /home/hupba_ws/resources/mamma_work/presets/005013_chunk_4050_4550.yaml --capture /home/hupba_ws/resources/mamma_work/captures/005013_batch_c09.json --dataset-name 005013 --out-tag batch_c09 --out-dir /home/hupba_ws/resources/mamma_work -v
+[005013/lego_task chunk 9/20 [4050:4550]] batch done in 36m43s
+[005013/lego_task chunk 10/20 [4500:5000]] running: /opt/conda/envs/mamma/bin/python -m inference run --cfg /home/hupba_ws/resources/mamma_work/presets/005013_chunk_4500_5000.yaml --capture /home/hupba_ws/resources/mamma_work/captures/005013_batch_c10.json --dataset-name 005013 --out-tag batch_c10 --out-dir /home/hupba_ws/resources/mamma_work -v
+[005013/lego_task chunk 10/20 [4500:5000]] batch done in 45m01s
+[005013/lego_task chunk 11/20 [4950:5450]] running: /opt/conda/envs/mamma/bin/python -m inference run --cfg /home/hupba_ws/resources/mamma_work/presets/005013_chunk_4950_5450.yaml --capture /home/hupba_ws/resources/mamma_work/captures/005013_batch_c11.json --dataset-name 005013 --out-tag batch_c11 --out-dir /home/hupba_ws/resources/mamma_work -v
+[005013/lego_task chunk 11/20 [4950:5450]] batch done in 34m20s
+[005013/lego_task chunk 12/20 [5400:5900]] running: /opt/conda/envs/mamma/bin/python -m inference run --cfg /home/hupba_ws/resources/mamma_work/presets/005013_chunk_5400_5900.yaml --capture /home/hupba_ws/resources/mamma_work/captures/005013_batch_c12.json --dataset-name 005013 --out-tag batch_c12 --out-dir /home/hupba_ws/resources/mamma_work -v
+[005013/lego_task chunk 12/20 [5400:5900]] batch done in 38m29s
+[005013/lego_task chunk 13/20 [5850:6350]] running: /opt/conda/envs/mamma/bin/python -m inference run --cfg /home/hupba_ws/resources/mamma_work/presets/005013_chunk_5850_6350.yaml --capture /home/hupba_ws/resources/mamma_work/captures/005013_batch_c13.json --dataset-name 005013 --out-tag batch_c13 --out-dir /home/hupba_ws/resources/mamma_work -v
+[005013/lego_task chunk 13/20 [5850:6350]] batch done in 29m49s
+[005013/lego_task chunk 14/20 [6300:6800]] running: /opt/conda/envs/mamma/bin/python -m inference run --cfg /home/hupba_ws/resources/mamma_work/presets/005013_chunk_6300_6800.yaml --capture /home/hupba_ws/resources/mamma_work/captures/005013_batch_c14.json --dataset-name 005013 --out-tag batch_c14 --out-dir /home/hupba_ws/resources/mamma_work -v
+[005013/lego_task chunk 14/20 [6300:6800]] batch done in 35m10s
+[005013/lego_task chunk 15/20 [6750:7250]] running: /opt/conda/envs/mamma/bin/python -m inference run --cfg /home/hupba_ws/resources/mamma_work/presets/005013_chunk_6750_7250.yaml --capture /home/hupba_ws/resources/mamma_work/captures/005013_batch_c15.json --dataset-name 005013 --out-tag batch_c15 --out-dir /home/hupba_ws/resources/mamma_work -v
+[005013/lego_task chunk 15/20 [6750:7250]] batch done in 30m34s
+[005013/lego_task chunk 16/20 [7200:7700]] running: /opt/conda/envs/mamma/bin/python -m inference run --cfg /home/hupba_ws/resources/mamma_work/presets/005013_chunk_7200_7700.yaml --capture /home/hupba_ws/resources/mamma_work/captures/005013_batch_c16.json --dataset-name 005013 --out-tag batch_c16 --out-dir /home/hupba_ws/resources/mamma_work -v
+[005013/lego_task chunk 16/20 [7200:7700]] batch done in 42m31s
+[005013/lego_task chunk 17/20 [7650:8150]] running: /opt/conda/envs/mamma/bin/python -m inference run --cfg /home/hupba_ws/resources/mamma_work/presets/005013_chunk_7650_8150.yaml --capture /home/hupba_ws/resources/mamma_work/captures/005013_batch_c17.json --dataset-name 005013 --out-tag batch_c17 --out-dir /home/hupba_ws/resources/mamma_work -v
+[005013/lego_task chunk 17/20 [7650:8150]] batch done in 39m01s
+[005013/lego_task chunk 18/20 [8100:8600]] running: /opt/conda/envs/mamma/bin/python -m inference run --cfg /home/hupba_ws/resources/mamma_work/presets/005013_chunk_8100_8600.yaml --capture /home/hupba_ws/resources/mamma_work/captures/005013_batch_c18.json --dataset-name 005013 --out-tag batch_c18 --out-dir /home/hupba_ws/resources/mamma_work -v
+[005013/lego_task chunk 18/20 [8100:8600]] batch done in 39m00s
+[005013/lego_task chunk 19/20 [8550:9050]] running: /opt/conda/envs/mamma/bin/python -m inference run --cfg /home/hupba_ws/resources/mamma_work/presets/005013_chunk_8550_9050.yaml --capture /home/hupba_ws/resources/mamma_work/captures/005013_batch_c19.json --dataset-name 005013 --out-tag batch_c19 --out-dir /home/hupba_ws/resources/mamma_work -v
+[005013/lego_task chunk 19/20 [8550:9050]] batch done in 41m10s
+[005013/lego_task chunk 20/20 [9000:9345]] running: /opt/conda/envs/mamma/bin/python -m inference run --cfg /home/hupba_ws/resources/mamma_work/presets/005013_chunk_9000_9345.yaml --capture /home/hupba_ws/resources/mamma_work/captures/005013_batch_c20.json --dataset-name 005013 --out-tag batch_c20 --out-dir /home/hupba_ws/resources/mamma_work -v
+[005013/lego_task chunk 20/20 [9000:9345]] batch done in 31m45s
+[005013/lego_task] 6 result files → /home/hupba_ws/resources/mamma_results/005013/lego_task
+[005013] session done in 13h23m41s
+
+done: 1/1 sessions ok (total 13h23m41s)

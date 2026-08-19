@@ -59,6 +59,13 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("--calib", default=None,
                    help="Calibration file (.yaml / .xcp / OpenCV .json) for the "
                         "alternative-run mode.")
+    p.add_argument("--dataset-name", default=None,
+                   help="Override global.dataset_name. In --capture mode this "
+                        "otherwise defaults to the capture JSON's filename "
+                        "stem, which can differ from the caller's own notion "
+                        "of the dataset/session id (e.g. when the capture "
+                        "filename embeds a run tag) and silently splits "
+                        "output across two directories.")
     p.add_argument("--out-tag", default=None,
                    help="Output sub-directory tag (default: 'local')")
     p.add_argument("--log-tag", default=None,
@@ -190,7 +197,9 @@ def main(argv=None) -> None:
             source_path = args.task
             materialized = False
         elif args.capture is not None:
-            cfg = config.materialize_run_config(args.cfg, args.capture)
+            cfg = config.materialize_run_config(
+                args.cfg, args.capture, dataset_name=args.dataset_name,
+            )
             source_path = None
             materialized = True
         else:

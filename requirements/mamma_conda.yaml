@@ -1,4 +1,4 @@
-name: mamma
+prefix: '/opt/conda/envs/mamma'
 channels:
   - conda-forge
 

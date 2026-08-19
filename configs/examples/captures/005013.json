@@ -1,0 +1,10 @@
+{
+  "capture_root":  "../../../data/sessions/005013",
+  "calib":         "../calib/20190611.yaml",
+  "cam_fps":       25,
+  "videos_subdir": "videos",
+  "cams":      ["GF", "GB", "HA1", "FC1", "HA2", "FC2"],
+  "sequences": {
+    "000": { "name": "lego" }
+  }
+}

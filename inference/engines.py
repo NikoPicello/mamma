@@ -137,6 +137,28 @@ def _run(cmd: List[str], cwd: Optional[str], out_f, err_f) -> int:
             _current_proc = None
 
 
+def _conda_run_prefix(env: str) -> List[str]:
+    """Resolve the launcher argv prefix for the ``conda`` engine.
+
+    ``conda`` is the engine *name*, not necessarily the binary: hosts set up
+    with mamba/micromamba don't ship a ``conda`` executable at all. Pick the
+    first launcher on PATH (conda, then mamba, then micromamba), overridable
+    with ``$MAMMA_CONDA_EXE``. ``--no-capture-output --live-stream`` are
+    conda-only flags — micromamba (and the mamba 2.x rewrite that shares its
+    CLI) rejects them and already streams unbuffered by default, so they are
+    only added when the resolved launcher really is conda.
+    """
+    exe = os.environ.get("MAMMA_CONDA_EXE") or next(
+        (e for e in ("conda", "mamba", "micromamba") if shutil.which(e)),
+        "conda",
+    )
+    # exe = "micromamba"
+    prefix = [exe, "run", "-n", env]
+    if Path(exe).name == "conda":
+        prefix += ["--no-capture-output", "--live-stream"]
+    return prefix
+
+
 def build_command(builder: StepBuilder, seq_name: str) -> Tuple[List[str], Optional[str]]:
     """Return ``(cmd, cwd)`` — the exact argv + working directory that
     :func:`dispatch` would ``Popen`` for this step, with **no side effects**
@@ -154,11 +176,8 @@ def build_command(builder: StepBuilder, seq_name: str) -> Tuple[List[str], Optio
     argv = builder.build_argv(seq_name)
 
     if engine == "conda":
-        # conda run -n <env> --no-capture-output --live-stream python <argv>
-        cmd = [
-            "conda", "run", "-n", builder.conda_env,
-            "--no-capture-output", "--live-stream", "python", *argv,
-        ]
+        # <conda|mamba|micromamba> run -n <env> [conda-only stream flags] python <argv>
+        cmd = [*_conda_run_prefix(builder.conda_env), "python", *argv]
         return cmd, builder.host_cwd()
 
     if engine == "apptainer":
@@ -233,7 +252,7 @@ def _dispatch_run(builder: StepBuilder, seq_name: str, out_path: str, err_path: 
 
 
 def run_conda(builder: StepBuilder, seq_name: str, out_path: str, err_path: str) -> int:
-    """``conda run -n <env> --no-capture-output --live-stream python <argv>``."""
+    """``<conda|mamba|micromamba> run -n <env> python <argv>`` (see :func:`_conda_run_prefix`)."""
     return _dispatch_run(builder, seq_name, out_path, err_path)
 
 

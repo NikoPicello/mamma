@@ -443,7 +443,7 @@ class OptimizeSMPLX:
                     self.loss_terms.update(multi_loss)
 
                 if total_loss.requires_grad:
-                    total_loss.backward(retain_graph=True)
+                    total_loss.backward(retain_graph=False)
 
                 # FIXME: should be `total_loss` (the backpropped scalar). Returning
                 # `loss` makes LBFGS line search pick step sizes from a partial
